@@ -30,6 +30,18 @@ Em shells compatíveis com POSIX:
 cp .env.example .env
 ```
 
+Antes de iniciar o Vite, valide o ambiente local:
+
+```console
+npm run doctor
+```
+
+O verificador confere a versão do Node.js, a disponibilidade do npm e as variáveis
+públicas do Vite. A saída cita somente os nomes das configurações e instruções de
+correção; valores nunca são impressos. Para conferir outro arquivo, use
+`npm run doctor -- --env-file caminho/.env`. A CI executa o mesmo script com
+`--ci` e valores públicos sintéticos definidos no workflow.
+
 ## Variáveis de ambiente
 
 | Variável | Obrigatória | Uso |
@@ -81,7 +93,8 @@ npm run preview
 
 ### Rotas clínicas mostram erro de configuração
 
-Confirme se `.env` está na raiz, reinicie o Vite após alterá-lo e verifique os nomes exatos das variáveis.
+Execute `npm run doctor`, confirme se `.env` está na raiz e reinicie o Vite após
+alterá-lo. O comando aponta a variável inválida sem revelar seu conteúdo.
 
 ### Login retorna para uma URL incorreta
 

@@ -27,8 +27,9 @@ Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e aplique a migração d
 | Comando | Finalidade |
 | --- | --- |
 | `npm run dev` | Inicia o Vite em modo de desenvolvimento. |
+| `npm run doctor` | Verifica Node, npm e configuração pública sem exibir valores. |
 | `npm run lint` | Valida o TypeScript sem emitir arquivos. |
-| `npm test` | Executa testes unitários e de componentes. |
+| `npm test` | Executa testes unitários, de componentes e dos utilitários. |
 | `npm run test:e2e` | Executa os fluxos Playwright. |
 | `npm run build` | Gera o build de produção em `dist/`. |
 | `npm run preview` | Serve localmente o build gerado. |
