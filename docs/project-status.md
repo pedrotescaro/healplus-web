@@ -2,6 +2,13 @@
 
 Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
 
+## Base técnica
+
+- React e React DOM 19.2.8;
+- React Router 8.3.0 em modo declarativo/data para SPA;
+- TypeScript 5.7 e Vite 6;
+- Node.js 24 LTS na CI, com versão mínima 22.22.
+
 ## Implementado
 
 - landing page responsiva em português e inglês;

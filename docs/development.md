@@ -2,7 +2,7 @@
 
 ## Pré-requisitos
 
-- Node.js 20 LTS (a mesma versão principal usada pela CI);
+- Node.js 24 LTS (a mesma versão principal usada pela CI; mínimo 22.22);
 - npm compatível com o Node;
 - Git;
 - projeto Supabase para fluxos autenticados;

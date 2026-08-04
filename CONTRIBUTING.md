@@ -11,7 +11,7 @@ O HEAL+ usa um fluxo baseado em Issue, branch curta, Pull Request, validação e
 
 ## Ambiente local
 
-Use Node.js 20 LTS e npm. O `package-lock.json` e a CI tornam npm o gerenciador canônico deste repositório.
+Use Node.js 24 LTS e npm. O `package-lock.json` e a CI tornam npm o gerenciador canônico deste repositório. A versão mínima aceita é Node.js 22.22.
 
 ```console
 npm ci
