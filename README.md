@@ -1,52 +1,47 @@
-# Heal+ Web
+# HEAL+
 
-Aplicação web do Heal+ em React, TypeScript, Vite e Supabase. Este repositório contém somente o frontend e não inclui Python, modelos de rede neural, inferência ou backend próprio.
+O HEAL+ é um sistema web independente para profissionais de saúde registrarem e acompanharem feridas. Ele reúne pacientes, avaliações clínicas estruturadas, imagens com marcação manual de regiões de interesse, histórico evolutivo, agenda, comparação e relatórios em uma única aplicação.
 
-## Stack
+O produto apoia a documentação do cuidado. Ele não emite diagnóstico, prescrição ou decisão clínica e não depende de plataformas ou módulos externos para funcionar.
 
-- React 18, TypeScript, Vite e React Router
-- Tailwind CSS e Lucide React
-- React Hook Form e Zod
-- Supabase Auth, Postgres e Storage
-- Vitest, React Testing Library e Playwright
+## Estado atual
 
-## Funcionalidades
+A aplicação React e a integração com Supabase estão implementadas. O repositório inclui autenticação, políticas de acesso por usuário, armazenamento privado de imagens clínicas, testes automatizados, migração inicial do banco e documentação de engenharia de software.
 
-- Landing page responsiva com temas claro e escuro
-- Cadastro, login, recuperação de senha e Google OAuth
-- Perfil profissional e rotas protegidas
-- Dashboard, pacientes, avaliações e agenda
-- Upload de imagens para o Supabase Storage
-- Marcação manual de regiões de interesse (ROI)
-- Relatórios e comparação de avaliações
+A migração precisa ser aplicada a um projeto Supabase antes do primeiro uso. Consulte o [estado do projeto](docs/project-status.md) para limitações e próximos passos conhecidos.
 
-## Configuração
+## Começar
 
-1. Crie um projeto no Supabase.
-2. Ative e-mail/senha e, se necessário, Google em Authentication.
-3. Adicione `${ORIGIN}/auth/callback` às URLs de redirecionamento.
-4. Copie `.env.example` para `.env.local`.
-5. Preencha:
+Requisitos: Node.js 20 LTS, npm e um projeto Supabase.
 
-```env
-VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-VITE_SUPABASE_ANON_KEY=sua-chave-anon
-VITE_MAX_IMAGE_UPLOAD_MB=10
-```
-
-Use apenas a chave pública/anon no frontend. Nunca adicione `service_role` ou outros segredos ao repositório.
-
-## Desenvolvimento
-
-```bash
-npm install
+```console
+npm ci
+copy .env.example .env
 npm run dev
 ```
 
-## Validação
+Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e aplique a migração descrita em [supabase/README.md](supabase/README.md). Nunca use uma chave `service_role` no frontend.
 
-```bash
-npm run lint
-npm run test
-npm run build
-```
+## Comandos
+
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Inicia o Vite em modo de desenvolvimento. |
+| `npm run lint` | Valida o TypeScript sem emitir arquivos. |
+| `npm test` | Executa testes unitários e de componentes. |
+| `npm run test:e2e` | Executa os fluxos Playwright. |
+| `npm run build` | Gera o build de produção em `dist/`. |
+| `npm run preview` | Serve localmente o build gerado. |
+
+## Estrutura
+
+- [`src/`](src/README.md): aplicação React, funcionalidades, componentes, integrações e testes.
+- [`supabase/`](supabase/README.md): schema, políticas RLS, buckets e migrações versionadas.
+- [`docs/`](docs/README.md): arquitetura, desenvolvimento, testes, segurança, implantação e decisões técnicas.
+- [`documentacao/`](documentacao/README.md): documentos formais da disciplina, modelos e diagramas.
+- [`scripts/`](scripts/README.md): utilitários reproduzíveis para gerar e conferir documentação.
+- [`.github/`](.github/README.md): CI, templates de Issues e Pull Requests e governança do repositório.
+
+## Documentação e contribuição
+
+Comece pelo [índice técnico](docs/README.md). Mudanças devem seguir [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md) e a [política de segurança](SECURITY.md).

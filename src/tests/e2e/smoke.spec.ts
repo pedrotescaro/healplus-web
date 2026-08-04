@@ -169,55 +169,9 @@ async function login(page: Page, user: SyntheticUser): Promise<void> {
   await expect(page).toHaveURL(/\/dashboard$/);
 }
 
-async function connectSyntheticGoogleProvider(page: Page): Promise<void> {
-  await page.goto('/chat');
-  await page.getByLabel('Chave de API').fill('synthetic-provider-key');
-  await page.getByRole('button', { name: 'Salvar e usar' }).click();
-  await expect(page.getByLabel('Mensagem para o assistente')).toBeEnabled();
-}
-
 test('abre a tela de login', async ({ page }) => {
   await page.goto('/login');
   await expect(page.getByRole('button', { name: /^Entrar$/ })).toBeVisible();
-});
-
-test('não envia contexto clínico após cancelamento do consentimento', async ({ page }) => {
-  const user = await ensureSyntheticUser('e2e-consent@healplus.invalid');
-  await stubSupabase(page, user, { includeOwnedPatient: true });
-  let providerBody = '';
-  let providerRequests = 0;
-  await page.route('https://generativelanguage.googleapis.com/**', async route => {
-    providerRequests += 1;
-    providerBody = route.request().postData() ?? '';
-    await route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        candidates: [{ content: { parts: [{ text: 'Orientação geral segura.' }] } }]
-      })
-    });
-  });
-  await login(page, user);
-  await connectSyntheticGoogleProvider(page);
-
-  const prompt = 'Forneça uma orientação geral.';
-  await page.getByLabel('Mensagem para o assistente').fill(prompt);
-  await page.getByLabel('Enviar mensagem').click();
-  await expect(page.getByRole('heading', { name: 'Compartilhar dados com a IA?' })).toBeVisible();
-  await expect(page.getByText('Destino: https://generativelanguage.googleapis.com/v1beta')).toBeVisible();
-  await expect(page.getByText(/Identidade e contexto do paciente não serão enviados/i)).toBeVisible();
-  await page.getByRole('button', { name: 'Manter sem enviar' }).click();
-
-  expect(providerRequests).toBe(0);
-  await expect(page.getByLabel('Mensagem para o assistente')).toHaveValue(prompt);
-
-  await page.getByLabel('Enviar mensagem').click();
-  await page.getByRole('button', { name: 'Autorizar e enviar uma vez' }).click();
-
-  await expect(page.getByText('Orientação geral segura.')).toBeVisible();
-  expect(providerRequests).toBe(1);
-  expect(providerBody).toContain(prompt);
-  expect(providerBody).not.toContain('Paciente Sintético A');
 });
 
 test('stepper é acessível por tecnologia assistiva e respeita movimento reduzido', async ({ page }) => {
@@ -242,10 +196,7 @@ test('stepper é acessível por tecnologia assistiva e respeita movimento reduzi
 
 test('sessão ausente em deep link não mostra nem mantém conteúdo da conta anterior', async ({ page }) => {
   await page.addInitScript(() => {
-    sessionStorage.setItem('redisus-ai-credential-v1:previous-user', 'synthetic-secret');
-    sessionStorage.setItem('redisus-chat-history-v2:previous-user', 'synthetic-clinical-draft');
-    sessionStorage.setItem('healplus_ai_chat_sessions_v3:previous-user', 'synthetic-clinical-draft-v3');
-    sessionStorage.setItem('healplus_ai_consent_log_v1:previous-user', 'synthetic-consent-receipt');
+    sessionStorage.setItem('healplus-clinical-draft-v1:previous-user', 'synthetic-clinical-draft');
   });
 
   await page.goto('/patients/synthetic-patient-a');
@@ -253,13 +204,7 @@ test('sessão ausente em deep link não mostra nem mantém conteúdo da conta an
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByText('Paciente Sintético A')).toHaveCount(0);
   const sensitiveKeys = await page.evaluate(() =>
-    Object.keys(sessionStorage).filter(
-      key =>
-        key.startsWith('redisus-ai-credential') ||
-        key.startsWith('redisus-chat-history') ||
-        key.startsWith('healplus_ai_chat_sessions') ||
-        key.startsWith('healplus_ai_consent_log')
-    )
+    Object.keys(sessionStorage).filter(key => key.startsWith('healplus-clinical-draft'))
   );
   expect(sensitiveKeys).toEqual([]);
 });
@@ -280,33 +225,4 @@ test('identificador de outro usuário é negado sem revelar a existência do rec
       url.includes(`user_id=eq.${encodeURIComponent(user.localId)}`)
     )
   ).toBeTruthy();
-});
-
-test('falha do provedor preserva a mensagem e não ecoa segredo ou dado clínico', async ({ page }) => {
-  const user = await ensureSyntheticUser('e2e-provider-failure@healplus.invalid');
-  await stubSupabase(page, user, { includeOwnedPatient: true });
-  await page.route('https://generativelanguage.googleapis.com/**', async route => {
-    await route.fulfill({
-      status: 503,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        error: {
-          message: 'synthetic-provider-key Paciente Sintético A internal prompt'
-        }
-      })
-    });
-  });
-  await login(page, user);
-  await connectSyntheticGoogleProvider(page);
-
-  const prompt = 'Rascunho sintético para tentar novamente';
-  await page.getByLabel('Mensagem para o assistente').fill(prompt);
-  await page.getByLabel('Enviar mensagem').click();
-  await page.getByRole('button', { name: 'Autorizar e enviar uma vez' }).click();
-
-  await expect(page.getByText(prompt)).toBeVisible();
-  await expect(page.getByText(/provedor não conseguiu concluir/i)).toBeVisible();
-  await expect(page.getByText('synthetic-provider-key')).toHaveCount(0);
-  const pageText = await page.locator('body').innerText();
-  expect(pageText).not.toContain('internal prompt');
 });

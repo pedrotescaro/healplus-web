@@ -1,0 +1,70 @@
+name: Funcionalidade
+description: Proponha uma capacidade alinhada ao escopo do HEAL+.
+title: "[Feature] "
+labels: []
+assignees: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Qual necessidade do profissional existe hoje? Evite começar pela solução.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Resultado esperado
+      description: Descreva o comportamento observável e o benefício.
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: Usuários e cenário
+      description: Quem usa, em qual fluxo e com quais pré-condições?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Escopo proposto
+      placeholder: "- Item incluído"
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Fora do escopo
+      placeholder: "- Limite explícito"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      placeholder: "- [ ] Resultado verificável"
+    validations:
+      required: true
+  - type: checkboxes
+    id: product-boundary
+    attributes:
+      label: Limites do produto
+      options:
+        - label: A proposta mantém o HEAL+ independente.
+          required: true
+        - label: A proposta não transfere diagnóstico, prescrição ou decisão clínica ao software.
+          required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Dados e segurança
+      description: Informe dados criados, lidos ou alterados, proprietário e impacto em RLS/Storage.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Existe solução menor, configuração ou reaproveitamento de fluxo atual?
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentação relacionada
+      description: Vincule requisitos, ADRs ou guias afetados.

@@ -96,7 +96,7 @@ export function AuthShowcaseLayout({
           </div>
           <div className="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-bold text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-black/25 dark:text-blue-50 dark:shadow-none">
             <ShieldCheck className="h-4 w-4 text-[#52c7f5]" aria-hidden="true" />
-            Ambiente profissional do ecossistema REDI-SUS
+            Ambiente profissional independente para acompanhamento de feridas
           </div>
         </aside>
 

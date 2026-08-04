@@ -1,0 +1,59 @@
+name: Tarefa
+description: Planeje uma entrega técnica, de teste, documentação ou operação.
+title: "[Task] "
+labels: []
+assignees: []
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Por que esta tarefa existe?
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: Qual resultado concreto deve ser entregue?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Escopo
+      placeholder: "- Item incluído"
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Fora do escopo
+      placeholder: "- Item não incluído"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      placeholder: "- [ ] Critério verificável"
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riscos e considerações técnicas
+      description: Inclua dados, segurança, compatibilidade, dependências e decisões existentes.
+  - type: textarea
+    id: tests
+    attributes:
+      label: Validações esperadas
+      description: Liste comandos e cenários manuais proporcionais ao risco.
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependências ou bloqueios
+      description: Issues, acessos, migrações ou decisões necessárias.
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentação a atualizar
+      description: Liste fontes canônicas afetadas.

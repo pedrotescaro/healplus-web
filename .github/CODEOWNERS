@@ -1,0 +1,8 @@
+# Responsável padrão
+* @pedrotescaro
+
+# Áreas sensíveis e governança
+/.github/ @pedrotescaro
+/supabase/ @pedrotescaro
+/docs/security-and-privacy.md @pedrotescaro
+/SECURITY.md @pedrotescaro

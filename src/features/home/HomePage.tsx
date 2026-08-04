@@ -32,19 +32,19 @@ const content = {
     navPlatform: 'Plataforma',
     navFlow: 'Fluxo clínico',
     navSafety: 'Segurança',
-    navPartners: 'Instituições',
+    navPartners: 'Sobre o HEAL+',
     access: 'Acessar',
     signIn: 'Entrar',
     project: 'O projeto',
     technology: 'Tecnologia',
-    heroBadge: 'Plataforma de apoio ao diagnóstico de feridas',
+    heroBadge: 'Sistema independente para acompanhamento de feridas',
     heroLine1: 'Cuidado inteligente.',
     heroLine2: 'Evolução visível.',
-    heroDescription: 'O Heal+ transforma o acompanhamento de feridas em um fluxo claro: cadastro, avaliação, imagem, ROI, comparativo e relatório em uma base preparada para integrar o ecossistema REDI-SUS.',
+    heroDescription: 'O HEAL+ transforma o acompanhamento de feridas em um fluxo claro e independente: cadastro, avaliação clínica, imagem, ROI manual, histórico, comparativo e relatório.',
     heroSecondary: 'Conhecer plataforma',
     stat1: 'Fluxo clínico centralizado',
     stat2: 'Imagens e evidências visuais',
-    stat3: 'Base preparada para análise assistida',
+    stat3: 'ROI manual para evidências visuais',
     stat4: 'Relatórios e histórico longitudinal',
     primaryCta: 'Acessar área clínica',
     flowEyebrow: 'Um fluxo, todo o contexto',
@@ -54,57 +54,57 @@ const content = {
     platformEyebrow: 'Experiência clínica',
     platformTitle: 'Informação certa, no momento em que a equipe precisa.',
     platformText:
-      'Uma interface criada para leitura rápida, registro responsável e comparação longitudinal — sem transformar apoio computacional em diagnóstico definitivo.',
+      'Uma interface criada para leitura rápida, registro responsável e comparação longitudinal, mantendo a avaliação e a conduta sob responsabilidade profissional.',
     cardTimeline: 'Linha do tempo clara',
     cardTimelineText: 'Avaliações, imagens e condutas organizadas em sequência para facilitar a revisão do caso.',
     cardImages: 'Evidência visual comparável',
     cardImagesText: 'Demarcação de região de interesse e imagens lado a lado para acompanhar mudanças ao longo do tempo.',
     cardReports: 'Documentação consistente',
-    cardReportsText: 'Relatórios estruturados para revisão profissional, pesquisa e continuidade do cuidado.',
+    cardReportsText: 'Relatórios estruturados para revisão profissional e continuidade do acompanhamento.',
     safetyEyebrow: 'Segurança clínica e privacidade',
     safetyTitle: 'Tecnologia para apoiar o cuidado — com limites claros.',
     safetyText:
       'O Heal+ organiza evidências e oferece suporte à análise. A avaliação, a interpretação e a conduta permanecem sob responsabilidade profissional.',
     safetyItem1: 'Minimização de dados e acesso autenticado',
     safetyItem2: 'Histórico rastreável e isolamento por usuário',
-    safetyItem3: 'IA apresentada como apoio, nunca como diagnóstico definitivo',
+    safetyItem3: 'Sem diagnóstico automatizado ou substituição da decisão profissional',
     references: 'Ver referências técnicas',
-    partnersEyebrow: 'Apoio institucional',
-    partnersTitle: 'Pesquisa aplicada conectada ao ecossistema de saúde digital.',
+    partnersEyebrow: 'Independente por definição',
+    partnersTitle: 'O HEAL+ funciona como um produto próprio, com foco exclusivo no acompanhamento de feridas.',
     faqEyebrow: 'FAQ',
     faqTitle: 'Perguntas frequentes.',
     faqDescription: 'Respostas rápidas sobre o Heal+, acesso ao módulo e uso na rotina clínica.',
-    faq1: 'O Heal+ é gratuito?',
-    faqA1: 'O Heal+ é um módulo integrado ao ambiente REDI-SUS e seu acesso é regulado pelas diretrizes do cluster parceiro.',
+    faq1: 'O HEAL+ depende de outra plataforma?',
+    faqA1: 'Não. O HEAL+ é um sistema web independente. Para operar, utiliza apenas sua própria aplicação e um projeto Supabase configurado pela equipe responsável.',
     faq2: 'Preciso de equipamento especial?',
     faqA2: 'Não. O registro de imagens pode ser realizado utilizando a câmera nativa de dispositivos móveis como tablets e smartphones da instituição.',
     faq3: 'Os dados dos pacientes ficam seguros?',
     faqA3: 'Sim. A aplicação foi desenhada considerando LGPD, anonimização e RBAC (Role-Based Access Control) robustos.',
-    faq4: 'O módulo já faz diagnósticos por IA?',
-    faqA4: 'No momento, preparamos a base da inteligência. Os modelos e segmentações estão em desenvolvimento, e a documentação serve de alicerce para tal.',
+    faq4: 'O HEAL+ realiza diagnóstico automatizado?',
+    faqA4: 'Não. O sistema organiza registros, imagens, ROI, histórico e relatórios. Avaliação, interpretação e conduta pertencem ao profissional de saúde.',
     finalEyebrow: 'Pronto para começar?',
     finalTitle: 'Transforme registros dispersos em uma evolução clínica compreensível.',
     finalCta: 'Entrar no Heal+',
-    footerText: 'Módulo de saúde digital do cluster REDI-SUS para apoio à avaliação, acompanhamento e documentação de feridas crônicas.',
-    copyright: 'Pesquisa aplicada em saúde digital.'
+    footerText: 'Sistema web independente para registro, acompanhamento e documentação longitudinal de feridas.',
+    copyright: 'Acompanhamento de feridas com organização, privacidade e continuidade.'
   },
   en: {
     navPlatform: 'Platform',
     navFlow: 'Clinical flow',
     navSafety: 'Safety',
-    navPartners: 'Institutions',
+    navPartners: 'About HEAL+',
     access: 'Access',
     signIn: 'Sign in',
     project: 'The project',
     technology: 'Technology',
-    heroBadge: 'Wound diagnostics support platform',
+    heroBadge: 'Independent wound monitoring system',
     heroLine1: 'Smart care.',
     heroLine2: 'Visible evolution.',
-    heroDescription: 'Heal+ transforms wound monitoring into a clear workflow: registration, evaluation, imaging, ROI, comparison, and reporting in a platform prepared to integrate with the REDI-SUS ecosystem.',
+    heroDescription: 'HEAL+ turns wound monitoring into a clear, independent workflow: patient registration, clinical assessment, imaging, manual ROI, history, comparison and reporting.',
     heroSecondary: 'Discover platform',
     stat1: 'Centralized clinical flow',
     stat2: 'Images and visual evidence',
-    stat3: 'Analysis-ready foundation',
+    stat3: 'Manual ROI for visual evidence',
     stat4: 'Reports and longitudinal history',
     primaryCta: 'Access clinical area',
     flowEyebrow: 'One flow, full context',
@@ -114,49 +114,43 @@ const content = {
     platformEyebrow: 'Clinical experience',
     platformTitle: 'The right information when the team needs it.',
     platformText:
-      'An interface designed for quick reading, responsible records and longitudinal comparison — without presenting computational support as a final diagnosis.',
+      'An interface designed for quick reading, responsible records and longitudinal comparison, while assessment and care decisions remain with the professional.',
     cardTimeline: 'A clear timeline',
     cardTimelineText: 'Assessments, images and decisions arranged in sequence to make case review easier.',
     cardImages: 'Comparable visual evidence',
     cardImagesText: 'Region-of-interest marking and side-by-side images to follow changes over time.',
     cardReports: 'Consistent documentation',
-    cardReportsText: 'Structured reports for professional review, research and continuity of care.',
+    cardReportsText: 'Structured reports for professional review and continuity of monitoring.',
     safetyEyebrow: 'Clinical safety and privacy',
     safetyTitle: 'Technology that supports care — with clear boundaries.',
     safetyText:
       'Heal+ organizes evidence and supports analysis. Assessment, interpretation and care decisions remain with healthcare professionals.',
     safetyItem1: 'Data minimization and authenticated access',
     safetyItem2: 'Traceable history and per-user isolation',
-    safetyItem3: 'AI presented as support, never as a final diagnosis',
+    safetyItem3: 'No automated diagnosis or replacement of professional decisions',
     references: 'View technical references',
-    partnersEyebrow: 'Institutional support',
-    partnersTitle: 'Applied research connected to the digital health ecosystem.',
+    partnersEyebrow: 'Independent by design',
+    partnersTitle: 'HEAL+ operates as its own product, focused exclusively on wound monitoring.',
     faqEyebrow: 'FAQ',
     faqTitle: 'Frequently asked questions.',
     faqDescription: 'Quick answers about Heal+, clinical module access and daily use.',
-    faq1: 'Is Heal+ free?',
-    faqA1: 'Heal+ is a module integrated into the REDI-SUS environment and access is governed by the partner cluster guidelines.',
+    faq1: 'Does HEAL+ depend on another platform?',
+    faqA1: 'No. HEAL+ is an independent web system. It only requires its own application and a Supabase project configured by the responsible team.',
     faq2: 'Do I need special equipment?',
     faqA2: 'No. Images can be captured using the native camera on compatible institutional mobile devices such as tablets and smartphones.',
     faq3: 'Is patient data protected?',
     faqA3: 'Yes. The application was designed with privacy, anonymization and robust role-based access control in mind.',
-    faq4: 'Does the module already provide AI diagnoses?',
-    faqA4: 'Not at this time. The analytical foundation is being prepared and computational models remain under development.',
+    faq4: 'Does HEAL+ provide automated diagnoses?',
+    faqA4: 'No. The system organizes records, images, ROI, history and reports. Assessment, interpretation and care decisions belong to the healthcare professional.',
     finalEyebrow: 'Ready to begin?',
     finalTitle: 'Turn scattered records into understandable clinical progress.',
     finalCta: 'Sign in to Heal+',
-    footerText: 'REDI-SUS digital health module supporting wound assessment, longitudinal monitoring and clinical documentation.',
-    copyright: 'Applied research in digital health.'
+    footerText: 'Independent web system for wound registration, longitudinal monitoring and documentation.',
+    copyright: 'Wound monitoring with organization, privacy and continuity.'
   }
 } as const;
 
 const flowIcons = [ClipboardCheck, Camera, ScanLine, FileText];
-
-const partners = [
-  { name: 'RNP', light: '/images/partners/rnp.png', dark: '/images/partners/rnp_modoDark.png' },
-  { name: 'Fatec Ferraz de Vasconcelos', light: '/images/partners/fatec-ferraz.png', dark: '/images/partners/fatec-ferraz.png' },
-  { name: 'Centro Paula Souza', light: '/images/partners/cps.svg', dark: '/images/partners/cps_modoDark.svg' }
-];
 
 export default function HomePage() {
   const { theme, toggleTheme } = useTheme();
@@ -198,7 +192,7 @@ export default function HomePage() {
     { href: '#plataforma', label: t.navPlatform },
     { href: '#fluxo', label: t.navFlow },
     { href: '#seguranca', label: t.navSafety },
-    { href: '#instituicoes', label: t.navPartners }
+    { href: '#sobre', label: t.navPartners }
   ];
 
   const closeMenu = () => setMobileMenuOpen(false);
@@ -211,7 +205,7 @@ export default function HomePage() {
   const heroStats = [
     { value: '01', label: t.stat1 },
     { value: 'ROI', label: t.stat2 },
-    { value: 'IA', label: t.stat3 },
+    { value: 'ROI', label: t.stat3 },
     { value: 'PDF', label: t.stat4 }
   ];
 
@@ -233,7 +227,7 @@ export default function HomePage() {
           <Link to="/" className="group flex items-center gap-3" aria-label="Heal+ — início">
             <img src="/images/Logo_final_modobranco.png" alt="Heal+" className="h-8 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-9" />
             <span className={`hidden items-center gap-2 border-l pl-3 font-mono text-[10px] uppercase tracking-widest xl:inline-flex ${theme === 'dark' ? 'border-white/15 text-slate-400' : 'border-slate-300 font-semibold text-slate-600'}`}>
-              REDI-SUS CLUSTER
+              SISTEMA INDEPENDENTE
             </span>
           </Link>
 
@@ -418,15 +412,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="instituicoes" className="border-b border-slate-200 bg-white py-20 dark:border-white/10 dark:bg-[#111111]">
+        <section id="sobre" className="border-b border-slate-200 bg-white py-20 dark:border-white/10 dark:bg-[#111111]">
           <div className="mx-auto max-w-7xl px-5 text-center md:px-8">
             <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-cyan-700 dark:text-heal-blue">{t.partnersEyebrow}</p>
             <h2 className="mx-auto mt-4 max-w-3xl font-headline text-3xl font-extrabold tracking-[-0.035em] text-slate-950 dark:text-white md:text-4xl">{t.partnersTitle}</h2>
             <div className="mt-12 grid overflow-hidden rounded-[2rem] border border-slate-200 sm:grid-cols-3 dark:border-white/10">
-              {partners.map((partner, index) => (
-                <div key={partner.name} className={`flex min-h-36 items-center justify-center bg-slate-50 p-8 transition-colors hover:bg-heal-blue/5 dark:bg-white/[0.025] ${index > 0 ? 'border-t border-slate-200 dark:border-white/10 sm:border-l sm:border-t-0' : ''}`}>
-                  <img src={theme === 'dark' ? partner.dark : partner.light} alt={partner.name} className="max-h-16 max-w-[190px] object-contain" />
-                </div>
+              {[
+                [language === 'pt' ? 'Produto próprio' : 'Standalone product', language === 'pt' ? 'Identidade, navegação e operação sem dependência de outra plataforma.' : 'Identity, navigation and operation without dependence on another platform.'],
+                [language === 'pt' ? 'Dados organizados' : 'Organized data', language === 'pt' ? 'Pacientes, avaliações, imagens, agenda e relatórios reunidos no mesmo fluxo.' : 'Patients, assessments, images, schedule and reports in one workflow.'],
+                [language === 'pt' ? 'Foco profissional' : 'Professional focus', language === 'pt' ? 'Apoio à documentação clínica, sem diagnóstico ou conduta automatizada.' : 'Clinical documentation support without automated diagnosis or care decisions.']
+              ].map(([title, text], index) => (
+                <article key={title} className={`min-h-40 bg-slate-50 p-8 text-left transition-colors hover:bg-heal-blue/5 dark:bg-white/[0.025] ${index > 0 ? 'border-t border-slate-200 dark:border-white/10 sm:border-l sm:border-t-0' : ''}`}>
+                  <p className="text-sm font-black text-slate-950 dark:text-white">{title}</p>
+                  <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">{text}</p>
+                </article>
               ))}
             </div>
           </div>
@@ -506,14 +505,14 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#41B6E6]">{t.access}</p>
                 <div className="mt-4 space-y-3">
                   <Link to="/login" className="block text-sm font-medium text-slate-600 transition-colors hover:text-[#41B6E6] dark:text-zinc-400">{t.primaryCta}</Link>
-                  <a href="#instituicoes" onClick={event => handleScroll(event, 'instituicoes')} className="block text-sm font-medium text-slate-600 transition-colors hover:text-[#41B6E6] dark:text-zinc-400">{t.navPartners}</a>
+                  <a href="#sobre" onClick={event => handleScroll(event, 'sobre')} className="block text-sm font-medium text-slate-600 transition-colors hover:text-[#41B6E6] dark:text-zinc-400">{t.navPartners}</a>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col justify-between gap-4 pt-8 text-xs font-semibold text-slate-500 dark:text-zinc-500 md:flex-row md:items-center">
-            <p>© {new Date().getFullYear()} HEAL+ REDI-SUS. {t.copyright}</p>
+            <p>© {new Date().getFullYear()} HEAL+. {t.copyright}</p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
               <a href="#projeto" onClick={event => handleScroll(event, 'projeto')} className="hover:text-[#41B6E6] hover:underline">{t.project}</a>
               <a href="#plataforma" onClick={event => handleScroll(event, 'plataforma')} className="hover:text-[#41B6E6] hover:underline">{t.navPlatform}</a>

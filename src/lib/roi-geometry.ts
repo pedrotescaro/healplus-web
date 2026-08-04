@@ -1,24 +1,24 @@
-export const HEAL_ANALYZER_ROI_VERSION = "2026-04-17";
+export const ROI_GEOMETRY_VERSION = "2026-04-17";
 
-export type HealAnalyzerRoiTool = "polygon" | "freehand" | "circle";
+export type RoiDrawingTool = "polygon" | "freehand" | "circle";
 
-export type HealAnalyzerRoiPoint = {
+export type RoiGeometryPoint = {
   x: number;
   y: number;
 };
 
-export type HealAnalyzerRoiBoundingBox = {
+export type RoiBoundingBox = {
   x: number;
   y: number;
   width: number;
   height: number;
 };
 
-export type HealAnalyzerRoiSelection = {
+export type RoiSelection = {
   version: string;
-  tool: HealAnalyzerRoiTool;
-  points: HealAnalyzerRoiPoint[];
-  bounding_box: HealAnalyzerRoiBoundingBox;
+  tool: RoiDrawingTool;
+  points: RoiGeometryPoint[];
+  bounding_box: RoiBoundingBox;
   area_ratio: number;
   confirmed: boolean;
   image_width: number;
@@ -27,17 +27,17 @@ export type HealAnalyzerRoiSelection = {
   area_px?: number;
   analysis_width?: number;
   analysis_height?: number;
-  analysis_bounding_box?: HealAnalyzerRoiBoundingBox;
+  analysis_bounding_box?: RoiBoundingBox;
   storage_path?: string | null;
 };
 
-export type HealAnalyzerRoiSummary = Partial<HealAnalyzerRoiSelection> & {
+export type RoiSelectionSummary = Partial<RoiSelection> & {
   selection_count?: number;
   tools?: string[];
 };
 
-export type HealAnalyzerRoiRequestPayload = Pick<
-  HealAnalyzerRoiSelection,
+export type RoiSelectionPayload = Pick<
+  RoiSelection,
   | "version"
   | "tool"
   | "points"
@@ -53,7 +53,7 @@ export function clampNormalized(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
-export function clampPoint(point: HealAnalyzerRoiPoint): HealAnalyzerRoiPoint {
+export function clampPoint(point: RoiGeometryPoint): RoiGeometryPoint {
   return {
     x: clampNormalized(point.x),
     y: clampNormalized(point.y),
@@ -61,15 +61,15 @@ export function clampPoint(point: HealAnalyzerRoiPoint): HealAnalyzerRoiPoint {
 }
 
 export function distanceBetweenPoints(
-  left: HealAnalyzerRoiPoint,
-  right: HealAnalyzerRoiPoint,
+  left: RoiGeometryPoint,
+  right: RoiGeometryPoint,
 ) {
   return Math.hypot(left.x - right.x, left.y - right.y);
 }
 
 export function approximateEllipseAsPolygon(
-  start: HealAnalyzerRoiPoint,
-  end: HealAnalyzerRoiPoint,
+  start: RoiGeometryPoint,
+  end: RoiGeometryPoint,
   segments = 48,
 ) {
   const centerX = (start.x + end.x) / 2;
@@ -88,7 +88,7 @@ export function approximateEllipseAsPolygon(
   });
 }
 
-export function computeRoiBoundingBox(points: HealAnalyzerRoiPoint[]) {
+export function computeRoiBoundingBox(points: RoiGeometryPoint[]) {
   if (!points.length) {
     return { x: 0, y: 0, width: 0, height: 0 };
   }
@@ -108,7 +108,7 @@ export function computeRoiBoundingBox(points: HealAnalyzerRoiPoint[]) {
   };
 }
 
-export function computePolygonArea(points: HealAnalyzerRoiPoint[]) {
+export function computePolygonArea(points: RoiGeometryPoint[]) {
   if (points.length < 3) return 0;
 
   let area = 0;
@@ -121,15 +121,15 @@ export function computePolygonArea(points: HealAnalyzerRoiPoint[]) {
   return Math.abs(area) / 2;
 }
 
-export function buildHealAnalyzerRoiSelection(
-  tool: HealAnalyzerRoiTool,
-  points: HealAnalyzerRoiPoint[],
+export function buildRoiSelection(
+  tool: RoiDrawingTool,
+  points: RoiGeometryPoint[],
   imageWidth: number,
   imageHeight: number,
-): HealAnalyzerRoiSelection {
+): RoiSelection {
   const normalizedPoints = points.map(clampPoint);
   return {
-    version: HEAL_ANALYZER_ROI_VERSION,
+    version: ROI_GEOMETRY_VERSION,
     tool,
     points: normalizedPoints,
     bounding_box: computeRoiBoundingBox(normalizedPoints),
@@ -141,14 +141,14 @@ export function buildHealAnalyzerRoiSelection(
   };
 }
 
-export function isHealAnalyzerRoiSelection(
+export function isRoiSelection(
   value: unknown,
-): value is HealAnalyzerRoiSelection {
+): value is RoiSelection {
   if (!value || typeof value !== "object") {
     return false;
   }
 
-  const candidate = value as Partial<HealAnalyzerRoiSelection>;
+  const candidate = value as Partial<RoiSelection>;
   return (
     typeof candidate.version === "string" &&
     (candidate.tool === "polygon" ||
@@ -160,9 +160,9 @@ export function isHealAnalyzerRoiSelection(
   );
 }
 
-export function toHealAnalyzerRoiRequestPayload(
-  selection: HealAnalyzerRoiSelection,
-): HealAnalyzerRoiRequestPayload {
+export function toRoiSelectionPayload(
+  selection: RoiSelection,
+): RoiSelectionPayload {
   return {
     version: selection.version,
     tool: selection.tool,
@@ -180,13 +180,13 @@ export function toHealAnalyzerRoiRequestPayload(
   };
 }
 
-export function toHealAnalyzerRoiRequestPayloads(
-  selections: HealAnalyzerRoiSelection[],
+export function toRoiSelectionPayloads(
+  selections: RoiSelection[],
 ) {
-  return selections.map(toHealAnalyzerRoiRequestPayload);
+  return selections.map(toRoiSelectionPayload);
 }
 
-export function roiToolLabel(tool: HealAnalyzerRoiTool) {
+export function roiToolLabel(tool: RoiDrawingTool) {
   if (tool === "polygon") return "Poligono";
   if (tool === "freehand") return "Desenho livre";
   return "Circulo";

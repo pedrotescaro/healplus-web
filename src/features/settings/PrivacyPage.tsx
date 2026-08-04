@@ -18,7 +18,7 @@ export function PrivacyPage() {
 
         <div className="p-4 sm:p-6 space-y-5">
           <p className="text-xs leading-relaxed text-heal-muted dark:text-zinc-500 font-semibold select-none">
-            Os dados ficam em users/uid e subcoleções. As regras negam tudo por padrão e permitem acesso apenas ao uid autenticado.
+            Os dados clínicos são armazenados no Supabase e protegidos por políticas de acesso por usuário. Cada profissional autenticado acessa somente os pacientes, avaliações, agenda e arquivos vinculados à própria conta.
           </p>
           <div className="space-y-3">
             <Toggle label="Ocultar e-mail no topo" checked={settings?.hideEmailPreview ?? false} onChange={value => toggle('hideEmailPreview', value)} />

@@ -10,8 +10,7 @@ export function AboutPage() {
 
         <div className="p-4 sm:p-6 space-y-4">
           <p className="text-xs leading-relaxed text-slate-600 dark:text-zinc-400 select-none">
-            Versão web do Heal+, construída em React, TypeScript, Vite e Supabase para apoiar autenticação,
-            regras, persistência, upload, ROI e relatórios.
+            Sistema web independente para acompanhamento de feridas, construído em React, TypeScript, Vite e Supabase. Reúne autenticação, pacientes, avaliações clínicas, imagens, ROI manual, agenda, histórico, comparação e relatórios.
           </p>
           <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-600 uppercase tracking-wider select-none">
             Versão do Aplicativo: {APP_VERSION}

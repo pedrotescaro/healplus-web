@@ -117,11 +117,11 @@ export function DashboardPage() {
 
   const searchWidget = (
     <Link
-      to="/chat"
+      to="/patients"
       className="relative flex w-full items-center rounded-full border border-heal-line bg-heal-softBlue/20 px-4 py-2.5 transition-all duration-200 hover:border-heal-blue/40 hover:bg-heal-softBlue/30 dark:border-zinc-700/60 dark:bg-black dark:hover:bg-zinc-900/80 dark:hover:border-blue-500/50 select-none group"
     >
       <Search className="h-4 w-4 text-heal-muted shrink-0 mr-3 group-hover:text-heal-blue transition-colors" />
-      <span className="text-sm text-heal-muted dark:text-zinc-400 select-none">Buscar pacientes, avaliações...</span>
+      <span className="text-sm text-heal-muted dark:text-zinc-400 select-none">Localizar paciente no cadastro...</span>
     </Link>
   );
 
@@ -153,7 +153,7 @@ export function DashboardPage() {
                 Pronto para acompanhar?
               </h1>
               <p className="mt-3 text-sm leading-6 text-heal-muted dark:text-zinc-400">
-                Avalie feridas, consulte pacientes cadastrados na plataforma, controle a agenda e analise dados com inteligência artificial.
+                Avalie feridas, consulte pacientes, organize a agenda e acompanhe a evolução clínica em um único sistema.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {quickActions.map(action => (

@@ -40,7 +40,7 @@ describe('landing page', () => {
     expect(screen.getByRole('heading', { name: /cuidado inteligente.*evolução visível/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /acessar área clínica/i })[0]).toHaveAttribute('href', '/login');
     expect(screen.getByText(/fluxo clínico centralizado/i)).toBeInTheDocument();
-    expect(screen.getByText(/nunca como diagnóstico definitivo/i)).toBeInTheDocument();
+    expect(screen.getByText(/sem diagnóstico ou conduta automatizada/i)).toBeInTheDocument();
   });
 
   it('permite alternar o conteúdo para inglês', async () => {
