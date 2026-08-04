@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useTheme } from '../../app/providers/ThemeProvider';
-import bgGlassUrl from '../../assets/brand/bg-glass-3.png';
+import DotField from '../ui/DotField';
 
 interface AuthShowcaseLayoutProps {
   title: string;
@@ -58,10 +58,23 @@ export function AuthShowcaseLayout({
     <main className="min-h-svh bg-white font-sans text-slate-950 antialiased transition-colors dark:bg-[#111111] dark:text-white">
       <div className="grid min-h-svh w-full lg:grid-cols-[53%_47%]">
         <aside
-          className="relative m-3 mr-0 hidden min-h-[calc(100svh-24px)] overflow-hidden rounded-xl bg-cover bg-center lg:flex lg:items-center lg:justify-center"
-          style={{ backgroundImage: `url(${bgGlassUrl})` }}
+          className="relative isolate m-3 mr-0 hidden min-h-[calc(100svh-24px)] overflow-hidden rounded-xl bg-[#111111] lg:flex lg:items-center lg:justify-center"
           aria-label="Apresentação do Heal+"
         >
+          <div className="pointer-events-auto absolute inset-0 z-0 opacity-75">
+            <DotField
+              dotRadius={1.5}
+              dotSpacing={14}
+              bulgeStrength={67}
+              glowRadius={0}
+              sparkle={false}
+              waveAmplitude={0}
+              gradientFrom="#09b2ff"
+              gradientTo="rgba(9, 178, 255, 0.18)"
+              glowColor="transparent"
+            />
+          </div>
+
           <div className="relative z-10 flex w-full -translate-y-[1.5%] flex-col items-center px-10 text-center">
             <Link
               to="/"
