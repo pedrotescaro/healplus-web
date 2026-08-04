@@ -58,7 +58,7 @@ export function AuthShowcaseLayout({
     <main className="min-h-svh bg-white font-sans text-slate-950 antialiased transition-colors dark:bg-[#111111] dark:text-white">
       <div className="grid min-h-svh w-full lg:grid-cols-[53%_47%]">
         <aside
-          className="relative isolate m-3 mr-0 hidden min-h-[calc(100svh-24px)] overflow-hidden rounded-xl bg-[#111111] lg:flex lg:items-center lg:justify-center"
+          className="relative isolate m-3 mr-0 hidden min-h-[calc(100svh-24px)] overflow-hidden rounded-xl bg-white lg:flex lg:items-center lg:justify-center dark:bg-[#111111]"
           aria-label="Apresentação do Heal+"
         >
           <div className="pointer-events-auto absolute inset-0 z-0 opacity-75">
@@ -69,8 +69,8 @@ export function AuthShowcaseLayout({
               glowRadius={0}
               sparkle={false}
               waveAmplitude={0}
-              gradientFrom="#09b2ff"
-              gradientTo="rgba(9, 178, 255, 0.18)"
+              gradientFrom={theme === 'dark' ? '#09b2ff' : '#0284c7'}
+              gradientTo={theme === 'dark' ? 'rgba(9, 178, 255, 0.18)' : 'rgba(2, 132, 199, 0.08)'}
               glowColor="transparent"
             />
           </div>
@@ -87,14 +87,14 @@ export function AuthShowcaseLayout({
                 className="h-[62px] w-auto object-contain"
               />
             </Link>
-            <h2 className="mt-8 max-w-[560px] font-headline text-[32px] font-semibold leading-[1.14] tracking-[-0.045em] text-white [text-shadow:0_2px_9px_rgba(0,0,0,0.25)] xl:text-[36px]">
+            <h2 className="mt-8 max-w-[560px] font-headline text-[32px] font-semibold leading-[1.14] tracking-[-0.045em] text-[#0A4D68] xl:text-[36px] dark:text-white dark:[text-shadow:0_2px_9px_rgba(0,0,0,0.25)]">
               Cuidado inteligente.<br />Evolução visível.
             </h2>
-            <p className="mt-7 max-w-xl text-[17px] font-medium tracking-[-0.025em] text-white/85 [text-shadow:0_2px_9px_rgba(0,0,0,0.25)]">
+            <p className="mt-7 max-w-xl text-[17px] font-medium tracking-[-0.025em] text-slate-600 dark:text-white/85 dark:[text-shadow:0_2px_9px_rgba(0,0,0,0.25)]">
               Acompanhe cada etapa com contexto clínico, evidência e segurança.
             </p>
           </div>
-          <div className="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-black/25 px-4 py-2 text-xs font-bold text-blue-50 backdrop-blur-md">
+          <div className="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-slate-200/90 bg-white/90 px-4 py-2 text-xs font-bold text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-black/25 dark:text-blue-50 dark:shadow-none">
             <ShieldCheck className="h-4 w-4 text-[#52c7f5]" aria-hidden="true" />
             Ambiente profissional do ecossistema REDI-SUS
           </div>
