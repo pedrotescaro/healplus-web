@@ -12,7 +12,7 @@ A migração precisa ser aplicada a um projeto Supabase antes do primeiro uso. C
 
 ## Começar
 
-Requisitos: Node.js 20 LTS, npm e um projeto Supabase.
+Requisitos: Node.js 24 LTS (mínimo 22.22), npm e um projeto Supabase.
 
 ```console
 npm ci
@@ -40,7 +40,7 @@ Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e aplique a migração d
 - [`docs/`](docs/README.md): arquitetura, desenvolvimento, testes, segurança, implantação e decisões técnicas.
 - [`documentacao/`](documentacao/README.md): documentos formais da disciplina, modelos e diagramas.
 - [`scripts/`](scripts/README.md): utilitários reproduzíveis para gerar e conferir documentação.
-- [`.github/`](.github/README.md): CI, templates de Issues e Pull Requests e governança do repositório.
+- [`.github/`](.github/GOVERNANCE.md): CI, templates de Issues e Pull Requests e governança do repositório.
 
 ## Documentação e contribuição
 
