@@ -20,14 +20,14 @@ import {
 } from "lucide-react";
 import {
   approximateEllipseAsPolygon,
-  buildHealAnalyzerRoiSelection,
+  buildRoiSelection,
   clampPoint,
   distanceBetweenPoints,
   roiToolLabel,
-  type HealAnalyzerRoiPoint,
-  type HealAnalyzerRoiSelection,
-  type HealAnalyzerRoiTool,
-} from "../../lib/heal-analyzer-roi";
+  type RoiGeometryPoint,
+  type RoiSelection,
+  type RoiDrawingTool,
+} from "../../lib/roi-geometry";
 import { cn } from "../../lib/utils";
 
 export type WoundRoiCanvasProps = {
@@ -35,15 +35,15 @@ export type WoundRoiCanvasProps = {
   confirmLabel?: string;
   disabled?: boolean;
   imageSrc: string;
-  initialSelection?: HealAnalyzerRoiSelection | null;
-  savedSelections?: HealAnalyzerRoiSelection[];
-  onConfirm: (selection: HealAnalyzerRoiSelection) => void;
+  initialSelection?: RoiSelection | null;
+  savedSelections?: RoiSelection[];
+  onConfirm: (selection: RoiSelection) => void;
   onSelectionCleared: () => void;
 };
 
 type CircleDraft = {
-  current: HealAnalyzerRoiPoint;
-  start: HealAnalyzerRoiPoint;
+  current: RoiGeometryPoint;
+  start: RoiGeometryPoint;
 };
 
 type PanPoint = { x: number; y: number };
@@ -56,7 +56,7 @@ const ZOOM_STEP = 0.25;
 const TOOL_OPTIONS: Array<{
   description: string;
   shortcut: string;
-  tool: HealAnalyzerRoiTool;
+  tool: RoiDrawingTool;
 }> = [
   {
     tool: "polygon",
@@ -79,7 +79,7 @@ const TOOL_ICONS = {
   polygon: MousePointer2,
   freehand: PenTool,
   circle: Circle,
-} satisfies Record<HealAnalyzerRoiTool, typeof MousePointer2>;
+} satisfies Record<RoiDrawingTool, typeof MousePointer2>;
 
 const SAVED_SELECTION_COLORS = [
   "#2dd4bf",
@@ -94,7 +94,7 @@ function toSvgCoordinate(value: number) {
   return value * 100;
 }
 
-function toSvgPoints(points: HealAnalyzerRoiPoint[]) {
+function toSvgPoints(points: RoiGeometryPoint[]) {
   return points
     .map((point) => `${toSvgCoordinate(point.x)},${toSvgCoordinate(point.y)}`)
     .join(" ");
@@ -126,12 +126,12 @@ export function WoundRoiCanvas({
   const [navigationMode, setNavigationMode] = useState<NavigationMode>("draw");
   const [spacePressed, setSpacePressed] = useState(false);
   const [isPanning, setIsPanning] = useState(false);
-  const [tool, setTool] = useState<HealAnalyzerRoiTool>(
+  const [tool, setTool] = useState<RoiDrawingTool>(
     initialSelection?.tool ?? "polygon",
   );
   const [imageSize, setImageSize] = useState({ height: 0, width: 0 });
   const [viewportSize, setViewportSize] = useState({ height: 540, width: 820 });
-  const [points, setPoints] = useState<HealAnalyzerRoiPoint[]>(
+  const [points, setPoints] = useState<RoiGeometryPoint[]>(
     initialSelection?.points ?? [],
   );
   const [polygonClosed, setPolygonClosed] = useState(
@@ -238,7 +238,7 @@ export function WoundRoiCanvas({
     previewPoints.length >= 3 &&
     (tool !== "polygon" || polygonClosed || Boolean(circleDraft));
   const areaPercent = selectionReady
-    ? buildHealAnalyzerRoiSelection(
+    ? buildRoiSelection(
         tool,
         previewPoints,
         Math.max(imageSize.width, 1),
@@ -299,7 +299,7 @@ export function WoundRoiCanvas({
     });
   };
 
-  const handleToolChange = (nextTool: HealAnalyzerRoiTool) => {
+  const handleToolChange = (nextTool: RoiDrawingTool) => {
     if (disabled) return;
     setNavigationMode("draw");
     if (nextTool === tool) return;
@@ -435,7 +435,7 @@ export function WoundRoiCanvas({
 
   const handleConfirm = () => {
     if (!selectionReady || imageSize.width <= 0 || imageSize.height <= 0) return;
-    const selection = buildHealAnalyzerRoiSelection(
+    const selection = buildRoiSelection(
       tool,
       previewPoints,
       imageSize.width,

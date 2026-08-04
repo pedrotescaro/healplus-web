@@ -5,7 +5,6 @@ import {
   Mail,
   Pencil,
   Phone,
-  ScanSearch,
   UserRound,
   Calendar,
   MapPin,
@@ -373,13 +372,6 @@ export function PatientDetailsPage() {
 
                       {/* Actions Bar */}
                       <div className="flex items-center gap-3 border-t border-zinc-100 dark:border-zinc-900 pt-3 mt-4">
-                        <Link
-                          to={`/analyzer?patientId=${patient.id}&assessmentId=${evaluation.id}`}
-                          className="flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-heal-teal/20 bg-heal-tealSoft hover:bg-heal-teal text-heal-teal hover:text-white transition text-xs font-bold dark:border-teal-400/20 dark:bg-teal-950/40 dark:text-teal-300 dark:hover:bg-heal-teal dark:hover:text-white select-none"
-                        >
-                          <ScanSearch className="h-3.5 w-3.5" />
-                          Analisar IA
-                        </Link>
                         <button
                           type="button"
                           className="flex items-center gap-1.5 py-1.5 px-3 rounded-full border border-heal-blue/20 bg-heal-softBlue hover:bg-heal-blue text-heal-blue hover:text-white transition text-xs font-bold dark:border-blue-400/20 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-heal-blue dark:hover:text-white select-none"

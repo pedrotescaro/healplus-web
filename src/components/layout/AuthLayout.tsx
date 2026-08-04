@@ -20,8 +20,8 @@ const assurances = [
   },
   {
     icon: Stethoscope,
-    title: 'Apoio, não diagnóstico',
-    text: 'A análise complementa — e não substitui — a avaliação clínica.'
+    title: 'Registro, não diagnóstico',
+    text: 'O sistema organiza o acompanhamento sem substituir a avaliação clínica.'
   },
   {
     icon: ShieldCheck,
@@ -59,7 +59,7 @@ export function AuthLayout({ children, title, subtitle, eyebrow = 'Portal clíni
             <div className="relative">
               <Link to="/" aria-label="Heal+ — início" className="inline-flex items-center gap-3">
                 <img src="/images/Logo_final_modobranco.png" alt="Heal+" className="h-10 w-auto" />
-                <span className="border-l border-white/15 pl-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">REDI-SUS</span>
+                <span className="border-l border-white/15 pl-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-400">SISTEMA INDEPENDENTE</span>
               </Link>
               <p className="mt-16 text-xs font-extrabold uppercase tracking-[0.22em] text-heal-blue">Cuidado inteligente</p>
               <h2 className="mt-4 max-w-md font-headline text-5xl font-extrabold leading-[1.08] tracking-[-0.045em]">

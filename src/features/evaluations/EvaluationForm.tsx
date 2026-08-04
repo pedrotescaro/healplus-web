@@ -509,11 +509,11 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
                 type="checkbox"
               />
               <span className="text-sm font-bold text-heal-ink dark:text-white">
-                Confirmo que revisei os dados, imagens e qualquer conteúdo assistido por IA antes do salvamento.
+                Confirmo que revisei os dados clínicos e as imagens antes do salvamento.
               </span>
             </label>
             <p className="mt-2 text-xs leading-relaxed text-heal-muted dark:text-zinc-400" id="professional-review-help">
-              A IA oferece apoio à decisão e não substitui a avaliação profissional. Você pode voltar e corrigir qualquer etapa.
+              O registro não substitui a avaliação profissional. Você pode voltar e corrigir qualquer etapa antes de salvar.
             </p>
             {reviewError ? (
               <p className="mt-2 text-xs font-bold text-heal-danger" id="professional-review-error" role="alert">

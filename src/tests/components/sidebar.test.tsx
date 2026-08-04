@@ -7,7 +7,7 @@ import { Sidebar } from '../../components/layout/sidebar';
 
 const mocks = vi.hoisted(() => ({
   user: { uid: 'alice', email: 'alice@example.com' },
-  profile: { displayName: 'Alice Liddell', clinicName: 'Fatec Itaquera', email: 'alice@example.com' }
+  profile: { displayName: 'Alice Liddell', clinicName: 'Clínica Horizonte', email: 'alice@example.com' }
 }));
 
 const authServiceMocks = vi.hoisted(() => {
@@ -41,7 +41,7 @@ describe('Sidebar', () => {
     vi.clearAllMocks();
   });
 
-  it('renderiza itens principais, instituicao e email', async () => {
+  it('renderiza itens principais, clínica e email', async () => {
     render(
       <MemoryRouter>
         <Sidebar isOpen={false} setIsOpen={() => undefined} />
@@ -54,7 +54,7 @@ describe('Sidebar', () => {
     expect(screen.getByText('Agenda')).toBeInTheDocument();
     expect(screen.getByText(/Relat[oó]rios/i)).toBeInTheDocument();
     expect(screen.getByText('Perfil')).toBeInTheDocument();
-    expect(screen.getByText('Fatec Itaquera')).toBeInTheDocument();
+    expect(screen.getByText('Clínica Horizonte')).toBeInTheDocument();
     expect(screen.getByText('alice@example.com')).toBeInTheDocument();
     expect(screen.getByText('Alice Liddell')).toBeInTheDocument();
 

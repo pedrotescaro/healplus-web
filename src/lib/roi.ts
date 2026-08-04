@@ -37,9 +37,7 @@ export const normalizeRois = (rois: unknown): Roi[] =>
           imageId: typeof roi?.imageId === 'string' ? roi.imageId : undefined,
           assessmentId: typeof roi?.assessmentId === 'string' ? roi.assessmentId : undefined,
           patientId: typeof roi?.patientId === 'string' ? roi.patientId : undefined,
-          verifiedByProfessional: Boolean(roi?.verifiedByProfessional),
-          consentForResearch: Boolean(roi?.consentForResearch),
-          anonymizedExportReady: Boolean(roi?.anonymizedExportReady)
+          verifiedByProfessional: Boolean(roi?.verifiedByProfessional)
         }))
         .filter(roi => roi.points.length > 0)
     : [];

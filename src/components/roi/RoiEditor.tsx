@@ -1,7 +1,7 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 
-import { HEAL_ANALYZER_ROI_VERSION, buildHealAnalyzerRoiSelection, type HealAnalyzerRoiSelection } from '../../lib/heal-analyzer-roi';
+import { ROI_GEOMETRY_VERSION, buildRoiSelection, type RoiSelection } from '../../lib/roi-geometry';
 import { createRoi, hasValidRois, normalizeRois } from '../../lib/roi';
 import type { Roi } from '../../lib/types';
 import { Button } from '../ui/button';
@@ -26,20 +26,20 @@ function createStableRoiId(index: number) {
   return `roi-${Date.now()}-${index}`;
 }
 
-function roiTool(roi: Roi): HealAnalyzerRoiSelection['tool'] {
+function roiTool(roi: Roi): RoiSelection['tool'] {
   return roi.type === 'circle' ? 'circle' : roi.type === 'freehand' ? 'freehand' : 'polygon';
 }
 
-function roiToSelection(roi: Roi): HealAnalyzerRoiSelection {
-  const selection = buildHealAnalyzerRoiSelection(roiTool(roi), roi.points, 1, 1);
+function roiToSelection(roi: Roi): RoiSelection {
+  const selection = buildRoiSelection(roiTool(roi), roi.points, 1, 1);
   return {
     ...selection,
-    version: roi.roiVersion || HEAL_ANALYZER_ROI_VERSION,
+    version: roi.roiVersion || ROI_GEOMETRY_VERSION,
     confirmed: roi.points.length >= 3
   };
 }
 
-function selectionToRoi(selection: HealAnalyzerRoiSelection, index: number, previous?: Roi): Roi {
+function selectionToRoi(selection: RoiSelection, index: number, previous?: Roi): Roi {
   const now = new Date().toISOString();
   return {
     id: previous?.id || createStableRoiId(index),
@@ -93,7 +93,7 @@ export function RoiEditor({ open, imageUrl, initialRois, onClose, onSave }: RoiE
     setDraftRois(current => current.map(roi => (roi.id === id ? { ...roi, label, updatedAt: new Date().toISOString() } : roi)));
   };
 
-  const handleConfirm = (selection: HealAnalyzerRoiSelection) => {
+  const handleConfirm = (selection: RoiSelection) => {
     setDraftRois(current => {
       const targetIndex = activeIndex ?? current.length;
       const nextRoi = selectionToRoi(selection, targetIndex, current[targetIndex]);
@@ -176,7 +176,7 @@ export function RoiEditor({ open, imageUrl, initialRois, onClose, onSave }: RoiE
           </div>
 
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-900 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-50">
-            Use uma ROI por ferida ou area clinicamente relevante. As coordenadas permanecem proporcionais a imagem e podem alimentar futuras mascaras supervisionadas.
+            Use uma ROI por ferida ou área clinicamente relevante. As coordenadas permanecem proporcionais à imagem para comparação visual e documentação do acompanhamento.
           </div>
 
           <div className="flex gap-2">

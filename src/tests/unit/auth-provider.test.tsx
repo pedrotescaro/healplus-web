@@ -1,10 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  AI_CREDENTIAL_STORAGE_PREFIX,
-  CHAT_HISTORY_STORAGE_PREFIX
-} from '../../features/auth/sessionLifecycle';
+import { CLINICAL_DRAFT_STORAGE_PREFIX } from '../../features/auth/sessionLifecycle';
 
 const supabaseState = vi.hoisted(() => ({
   configured: false,
@@ -114,11 +111,10 @@ describe('AuthProvider', () => {
     expect(ensureUserProfile).toHaveBeenCalledWith('user-a');
   });
 
-  it('limpa dados clínicos e credenciais antes de trocar de usuário', async () => {
+  it('limpa rascunhos clínicos antes de trocar de usuário', async () => {
     supabaseState.configured = true;
-    sessionStorage.setItem(`${AI_CREDENTIAL_STORAGE_PREFIX}user-a`, 'chave-a');
-    sessionStorage.setItem(`${CHAT_HISTORY_STORAGE_PREFIX}user-a`, 'historico-a');
-    localStorage.setItem(`${CHAT_HISTORY_STORAGE_PREFIX}user-a`, 'legado-a');
+    sessionStorage.setItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`, 'rascunho-a');
+    localStorage.setItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`, 'legado-a');
 
     render(
       <AuthProvider>
@@ -138,9 +134,8 @@ describe('AuthProvider', () => {
     });
 
     expect(await screen.findByText('user-b')).toBeInTheDocument();
-    expect(sessionStorage.getItem(`${AI_CREDENTIAL_STORAGE_PREFIX}user-a`)).toBeNull();
-    expect(sessionStorage.getItem(`${CHAT_HISTORY_STORAGE_PREFIX}user-a`)).toBeNull();
-    expect(localStorage.getItem(`${CHAT_HISTORY_STORAGE_PREFIX}user-a`)).toBeNull();
+    expect(sessionStorage.getItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`)).toBeNull();
+    expect(localStorage.getItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`)).toBeNull();
     expect(supabaseMocks.removeAllChannels).toHaveBeenCalled();
   });
 
@@ -188,7 +183,7 @@ describe('AuthProvider', () => {
 
   it('limpa a sessão sensível quando a autenticação expira ou é revogada', async () => {
     supabaseState.configured = true;
-    sessionStorage.setItem(`${AI_CREDENTIAL_STORAGE_PREFIX}user-a`, 'chave-a');
+    sessionStorage.setItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`, 'rascunho-a');
 
     render(
       <AuthProvider>
@@ -208,6 +203,6 @@ describe('AuthProvider', () => {
     });
 
     expect(await screen.findByText('pronto')).toBeInTheDocument();
-    expect(sessionStorage.getItem(`${AI_CREDENTIAL_STORAGE_PREFIX}user-a`)).toBeNull();
+    expect(sessionStorage.getItem(`${CLINICAL_DRAFT_STORAGE_PREFIX}user-a`)).toBeNull();
   });
 });
