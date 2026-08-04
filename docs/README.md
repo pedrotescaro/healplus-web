@@ -26,3 +26,15 @@ Este diretório é a fonte canônica para arquitetura, operação e manutenção
 Cada assunto deve ter uma fonte principal. O README raiz permanece curto; detalhes pertencem aqui ou no diretório responsável. Ao alterar comportamento, configuração, schema, segurança ou operação, atualize o documento canônico na mesma mudança.
 
 Novas decisões arquiteturais relevantes devem ser registradas como ADR em `decisions/`. Notas temporárias e planos sem decisão não devem ser tratados como arquitetura aprovada.
+
+## Responsáveis e revisão
+
+O arquivo [`documentation-manifest.json`](documentation-manifest.json) registra o
+responsável, a última revisão e o intervalo máximo de revisão dos documentos
+operacionais. Ao revisar um documento, atualize `lastReviewed` no mesmo Pull
+Request; uma troca de responsabilidade também deve ser registrada no manifesto.
+
+Execute `npm run docs:check` antes do Pull Request. O comando valida todos os
+destinos relativos dos arquivos Markdown e bloqueia documentos operacionais sem
+responsável, inexistentes ou com revisão vencida. A CI executa a mesma verificação
+e informa o arquivo, a linha e o destino inválido quando encontra uma falha.

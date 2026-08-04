@@ -1,6 +1,32 @@
 # Scripts
 
-Utilitários de documentação mantidos no repositório. Eles não participam do bundle da aplicação.
+Utilitários de engenharia e documentação mantidos no repositório. Eles não participam do bundle da aplicação.
+
+## Verificar o ambiente de desenvolvimento
+
+```console
+npm run doctor
+```
+
+O comando valida a versão mínima do Node.js, a disponibilidade do npm e as
+variáveis públicas de `.env` sem imprimir valores. `--env-file` permite escolher
+outro arquivo e `--ci` lê somente o ambiente do processo, o que mantém a mesma
+verificação compatível com Windows e GitHub Actions.
+
+Os testes dos utilitários Node ficam em `scripts/tests/` e são executados por
+`npm run test:tooling` e pelo comando agregado `npm test`.
+
+## Verificar links e atualidade da documentação
+
+```console
+npm run docs:check
+```
+
+O verificador percorre os arquivos Markdown, valida destinos relativos e confere
+responsáveis e prazos definidos em
+[`../docs/documentation-manifest.json`](../docs/documentation-manifest.json). Uma
+falha informa arquivo, linha e destino inválido. Links externos não são acessados,
+mantendo a execução determinística e adequada à CI.
 
 ## Dependências
 

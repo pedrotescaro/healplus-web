@@ -60,6 +60,8 @@ Commits devem ser pequenos, revisáveis e livres de segredos ou artefatos gerado
 Antes do Pull Request:
 
 ```console
+npm run doctor
+npm run docs:check
 npm run lint
 npm test
 npm run build

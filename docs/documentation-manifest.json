@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "operationalDocuments": [
+    {
+      "path": ".github/GOVERNANCE.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 180,
+      "purpose": "Repository governance, roles, labels, milestones, and decision records."
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 180,
+      "purpose": "Contribution workflow and mandatory quality checks."
+    },
+    {
+      "path": "SECURITY.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 90,
+      "purpose": "Private vulnerability reporting and secure configuration guidance."
+    },
+    {
+      "path": "docs/deployment.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 90,
+      "purpose": "Environment, release, rollback, and deployment verification procedures."
+    },
+    {
+      "path": "docs/development.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 180,
+      "purpose": "Supported local development environment and troubleshooting."
+    },
+    {
+      "path": "docs/project-status.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 30,
+      "purpose": "Implemented capabilities, limitations, and external operational actions."
+    },
+    {
+      "path": "docs/security-and-privacy.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 90,
+      "purpose": "Security boundaries, sensitive data controls, and privacy requirements."
+    },
+    {
+      "path": "docs/testing.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-04",
+      "reviewEveryDays": 180,
+      "purpose": "Automated and manual verification strategy."
+    }
+  ]
+}
