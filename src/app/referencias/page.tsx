@@ -1,5 +1,5 @@
 import { ArrowLeft, BookOpen, Database, ExternalLink, FileText, LockKeyhole, TestTube2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import { useTheme } from '../providers/ThemeProvider';
 

@@ -14,7 +14,7 @@ import {
   X
 } from 'lucide-react';
 import type { ComponentType } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { useAuth } from '../../app/providers/AuthProvider';
 import { useTheme } from '../../app/providers/ThemeProvider';
 import { LogoutError, logout } from '../../features/auth/authService';

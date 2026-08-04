@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router';
 
 import { AppShell } from '../components/layout/AppShell';
 import { ProtectedRoute } from '../components/layout/ProtectedRoute';
@@ -24,49 +24,41 @@ import { SettingsPage } from '../features/settings/SettingsPage';
 import { App } from './App';
 import ReferenciasPage from './referencias/page';
 
-export const router = createBrowserRouter(
-  [
-    {
-      element: <App />,
-      children: [
-        { index: true, element: <HomePage /> },
-        { path: '/referencias', element: <ReferenciasPage /> },
-        { path: '/login', element: <LoginPage /> },
-        { path: '/register', element: <RegisterPage /> },
-        { path: '/forgot-password', element: <ForgotPasswordPage /> },
-        { path: '/auth/callback', element: <AuthCallbackPage /> },
-        {
-          element: <ProtectedRoute />,
-          children: [
-            { path: '/onboarding', element: <OnboardingPage /> },
-            {
-              element: <AppShell />,
-              children: [
-                { path: '/dashboard', element: <DashboardPage /> },
-                { path: '/patients', element: <PatientsPage /> },
-                { path: '/patients/:patientId', element: <PatientDetailsPage /> },
-                { path: '/evaluations/new', element: <EvaluationPage /> },
-                { path: '/agenda', element: <AgendaPage /> },
-                { path: '/reports', element: <ReportsPage /> },
-                { path: '/reports/compare', element: <CompareReportsPage /> },
-                { path: '/profile', element: <ProfilePage /> },
-                { path: '/profile/edit', element: <EditProfilePage /> },
-                { path: '/settings', element: <SettingsPage /> },
-                { path: '/notifications', element: <NotificationsPage /> },
-                { path: '/privacy', element: <PrivacyPage /> },
-                { path: '/about', element: <AboutPage /> }
-              ]
-            }
-          ]
-        },
-        { path: '*', element: <Navigate to="/dashboard" replace /> }
-      ]
-    }
-  ],
+export const router = createBrowserRouter([
   {
-    future: {
-      v7_startTransition: true,
-      v7_relativeSplatPath: true
-    } as never
+    element: <App />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: '/referencias', element: <ReferenciasPage /> },
+      { path: '/login', element: <LoginPage /> },
+      { path: '/register', element: <RegisterPage /> },
+      { path: '/forgot-password', element: <ForgotPasswordPage /> },
+      { path: '/auth/callback', element: <AuthCallbackPage /> },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: '/onboarding', element: <OnboardingPage /> },
+          {
+            element: <AppShell />,
+            children: [
+              { path: '/dashboard', element: <DashboardPage /> },
+              { path: '/patients', element: <PatientsPage /> },
+              { path: '/patients/:patientId', element: <PatientDetailsPage /> },
+              { path: '/evaluations/new', element: <EvaluationPage /> },
+              { path: '/agenda', element: <AgendaPage /> },
+              { path: '/reports', element: <ReportsPage /> },
+              { path: '/reports/compare', element: <CompareReportsPage /> },
+              { path: '/profile', element: <ProfilePage /> },
+              { path: '/profile/edit', element: <EditProfilePage /> },
+              { path: '/settings', element: <SettingsPage /> },
+              { path: '/notifications', element: <NotificationsPage /> },
+              { path: '/privacy', element: <PrivacyPage /> },
+              { path: '/about', element: <AboutPage /> }
+            ]
+          }
+        ]
+      },
+      { path: '*', element: <Navigate to="/dashboard" replace /> }
+    ]
   }
-);
+]);
