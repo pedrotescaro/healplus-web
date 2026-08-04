@@ -1,0 +1,91 @@
+# Testes
+
+A estratégia combina validação estática, testes unitários, testes de componentes, fluxos E2E e verificação manual proporcional ao risco.
+
+## Comandos
+
+| Comando | Cobertura |
+| --- | --- |
+| `npm run lint` | TypeScript estrito e resolução de módulos. |
+| `npm test` | Testes unitários e de componentes com Vitest. |
+| `npm run test:coverage` | Mesma suíte com relatório de cobertura. |
+| `npm run test:e2e` | Fluxos Playwright em `src/tests/e2e`. |
+| `npm run build` | TypeScript e bundle de produção. |
+
+Antes de um Pull Request, execute ao menos:
+
+```console
+npm run lint
+npm test
+npm run build
+```
+
+## Camadas
+
+### Unitários
+
+Arquivos em `src/tests/unit` cobrem schemas, formatação, ROI, mensagens de autenticação, ciclo de sessão e serviços. Dependências remotas são simuladas; nenhum teste deve alcançar dados reais.
+
+### Componentes
+
+Arquivos em `src/tests/components` usam Testing Library e JSDOM. Eles verificam renderização, interação, foco, mensagens, rotas protegidas e comportamentos acessíveis.
+
+Prefira consultas por papel, rótulo ou texto visível. `data-testid` deve ser exceção.
+
+### E2E
+
+`src/tests/e2e/smoke.spec.ts` usa Playwright e intercepta o Supabase para cenários sintéticos. Instale os navegadores quando necessário:
+
+```console
+npx playwright install
+npm run test:e2e
+```
+
+Os cenários críticos incluem login, stepper acessível, sessão ausente em deep link e negação de identificador pertencente a outro usuário.
+
+## Matriz por tipo de mudança
+
+| Mudança | Validação esperada |
+| --- | --- |
+| Schema Zod ou regra pura | teste unitário e lint; |
+| Componente | teste de componente, teclado e estados; |
+| Página ou rota | componente e E2E quando cruzar navegação; |
+| Serviço Supabase | sucesso, erro, filtro por `user_id` e payload persistido; |
+| Sessão/autenticação | sessão ausente, expirada, troca rápida e acesso cruzado; |
+| Imagem/ROI | validação de arquivo, caminho privado, URL temporária e desenho manual; |
+| Migração/RLS | projeto de desenvolvimento com dois usuários e tentativa cruzada; |
+| Mudança visual | desktop, móvel, tema claro/escuro e movimento reduzido; |
+
+## Teste manual de segurança entre usuários
+
+Use somente dados sintéticos.
+
+1. Crie usuário A e usuário B.
+2. Com A, crie paciente, avaliação, imagem e compromisso.
+3. Copie os identificadores sintéticos.
+4. Entre como B e tente URLs e consultas com esses identificadores.
+5. O resultado deve ser não encontrado ou negado, sem revelar conteúdo.
+6. Volte a A e confirme que os registros continuam íntegros.
+
+Repita após qualquer mudança em RLS, filtros de serviço ou relacionamentos.
+
+## Checklist manual de interface
+
+- landing e autenticação em viewport móvel e desktop;
+- navegação por teclado e foco após troca de rota;
+- erros associados aos campos;
+- avaliação completa por todas as etapas;
+- upload válido, arquivo inválido e falha remota;
+- ROI com mouse e touch quando disponível;
+- arquivar e reativar paciente;
+- criar, editar status e excluir compromisso;
+- histórico, comparação e impressão;
+- troca de tema e `prefers-reduced-motion`.
+
+## CI
+
+`.github/workflows/ci.yml` instala com `npm ci` e executa lint, testes e build em pushes e Pull Requests configurados. A CI é necessária, mas não substitui a validação manual de interface, RLS e operação do ambiente.
+
+## Dados de teste
+
+Use nomes como `Paciente Sintético A` e domínios reservados como `.invalid`. Nunca salve fotografias, nomes, e-mails, telefones ou anotações de pessoas reais.

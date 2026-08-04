@@ -1,0 +1,106 @@
+# Segurança e privacidade
+
+Este documento descreve os controles implementados e as obrigações de desenvolvimento do HEAL+. Ele não substitui avaliação jurídica, política institucional ou validação de segurança antes de uso real.
+
+## Classificação dos dados
+
+| Classe | Exemplos | Tratamento |
+| --- | --- | --- |
+| Público | landing page, documentação, assets de marca | pode ser distribuído pelo frontend; |
+| Conta | nome profissional, e-mail, preferências, foto de perfil | acesso do titular; evite exposição desnecessária; |
+| Clínico sensível | paciente, contato, avaliação, imagem, ROI, agenda, assinatura e notas | autenticação, RLS, mínimo acesso e evidência sanitizada; |
+| Segredo | `service_role`, senha de banco, token privado | nunca entra no frontend, Git, Issue, log ou screenshot; |
+
+## Fronteiras de confiança
+
+```mermaid
+flowchart LR
+    B[Navegador não privilegiado] -->|chave pública + sessão| A[Supabase Auth]
+    B -->|consultas sujeitas a RLS| D[PostgreSQL]
+    B -->|objeto sob pasta do uid| S[Storage]
+    X[Chaves administrativas] -. proibidas .-> B
+```
+
+O navegador é ambiente não confiável. Filtros no cliente melhoram a experiência, mas a autorização real pertence às políticas do banco e do Storage.
+
+## Autenticação e sessão
+
+- Supabase Auth fornece a identidade e o token da sessão.
+- `ProtectedRoute` não publica conteúdo clínico enquanto a sessão é validada.
+- `AuthProvider` remove canais e serializa transições para evitar identidade obsoleta.
+- Logout limpa rascunhos clínicos locais antes de solicitar encerramento global.
+- Recuperação de senha não revela se um e-mail está cadastrado.
+- Erros de login são traduzidos para mensagens genéricas.
+
+URLs de OAuth devem ser limitadas aos domínios conhecidos de cada ambiente.
+
+## Autorização no banco
+
+As tabelas `users`, `patients`, `evaluations` e `appointments` têm RLS habilitada. A regra básica exige `auth.uid() = user_id` ou `auth.uid() = uid`.
+
+Avaliações e compromissos verificam também se o paciente relacionado pertence ao usuário atual. O frontend repete filtros por proprietário, mas eles não substituem RLS.
+
+Ao criar uma tabela clínica:
+
+1. inclua proprietário e relacionamentos;
+2. habilite RLS;
+3. crie políticas para as operações necessárias;
+4. adicione índices para os filtros de autorização;
+5. teste com dois usuários;
+6. documente a migração.
+
+## Imagens
+
+`wound-images` é privado. O caminho começa com o `uid` e a política confere esse segmento. A aplicação grava no JSON da avaliação somente caminho e metadados; a URL assinada dura uma hora e é criada durante a leitura.
+
+`profile-photos` é público porque a URL faz parte do perfil visual. Não use esse bucket para fotografia clínica ou outro dado sensível.
+
+Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB no cliente e no bucket.
+
+## Estado local e logs
+
+- Rascunhos clínicos usam prefixo por usuário e são removidos na troca ou saída.
+- Não armazene avaliações ou imagens em `localStorage` como cache permanente.
+- Não registre payloads clínicos, tokens ou URLs assinadas no console.
+- Mensagens exibidas ao usuário devem ser acionáveis sem repetir detalhes retornados pelo provedor.
+- Telemetria futura precisa de decisão específica, minimização de dados e mecanismo de consentimento quando aplicável.
+
+## Integridade
+
+- IDs são UUIDs gerados antes da persistência.
+- Relações usam chaves estrangeiras.
+- Dor é limitada a 0–10.
+- Status de compromisso usa conjunto fechado.
+- Timestamps de atualização são mantidos por trigger e pelo cliente.
+- Eventos Realtime provocam nova consulta autorizada em vez de confiar no conteúdo do evento.
+
+## LGPD e ciclo de vida
+
+O projeto aplica princípios de necessidade, segurança e controle de acesso, mas ainda não implementa política completa de retenção, exportação do titular, eliminação de conta ou trilha de auditoria. Esses itens estão registrados em [project-status.md](project-status.md) e precisam de definição antes de operação institucional.
+
+Ambientes de desenvolvimento e demonstração devem usar apenas dados sintéticos.
+
+## Checklist antes de produção
+
+- [ ] migração aplicada e versionada;
+- [ ] RLS habilitada em todas as tabelas clínicas;
+- [ ] teste cruzado entre dois usuários aprovado;
+- [ ] `wound-images` confirmado como privado;
+- [ ] chave `service_role` ausente do bundle e do host;
+- [ ] Redirect URLs restritas;
+- [ ] HTTPS obrigatório;
+- [ ] política de backup, retenção e recuperação definida;
+- [ ] processo de incidentes e responsável estabelecidos;
+- [ ] dados sintéticos removidos do ambiente;
+- [ ] logs e ferramentas externas revisados quanto a dados pessoais.
+
+## Vulnerabilidades e incidentes
+
+Relatos seguem [../SECURITY.md](../SECURITY.md). Em suspeita de exposição:
+
+1. preserve evidências sem copiar dados clínicos desnecessariamente;
+2. revogue chaves ou sessões comprometidas;
+3. restrinja o acesso afetado;
+4. identifique escopo e período;
+5. corrija a causa e acrescente teste de regressão;
+6. siga as obrigações legais e operacionais aplicáveis.

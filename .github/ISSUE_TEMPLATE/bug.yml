@@ -1,0 +1,79 @@
+name: Bug
+description: Relate um comportamento incorreto ou uma regressão.
+title: "[Bug] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use somente dados sintéticos e evidências sanitizadas. Vulnerabilidades devem ser relatadas pela política de segurança, não por esta Issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      description: Resuma o defeito e onde ele foi observado.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Comportamento atual
+      description: O que acontece hoje?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria acontecer?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Acesse...
+        2. Execute...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto
+      description: Quem ou qual fluxo é afetado, com que frequência e gravidade?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão ou commit
+      placeholder: "2.0.0 ou SHA"
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Navegador, sistema operacional, viewport e configuração relevante sem segredos.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs e evidências sanitizadas
+      description: Remova tokens, URLs temporárias, nomes, contatos, imagens e dados clínicos.
+  - type: checkboxes
+    id: sensitive
+    attributes:
+      label: Áreas possivelmente afetadas
+      options:
+        - label: Autenticação ou sessão
+        - label: Isolamento entre usuários ou RLS
+        - label: Dados ou integridade
+        - label: Imagens ou Storage
+        - label: Acessibilidade
+        - label: Implantação
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite sugeridos
+      placeholder: "- [ ] Resultado verificável"

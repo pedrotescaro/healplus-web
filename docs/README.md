@@ -1,0 +1,28 @@
+# Documentação técnica
+
+Este diretório é a fonte canônica para arquitetura, operação e manutenção da implementação do HEAL+.
+
+## Guias
+
+- [Arquitetura](architecture.md): contexto, módulos, rotas, dados e fluxos principais.
+- [Desenvolvimento local](development.md): requisitos, configuração, Supabase e comandos.
+- [Testes](testing.md): estratégia, matriz de validação, CI e checklist manual.
+- [Segurança e privacidade](security-and-privacy.md): dados sensíveis, fronteiras de confiança e controles.
+- [Implantação](deployment.md): ambientes, build, configuração do host e verificação.
+- [Estado do projeto](project-status.md): recursos disponíveis, limitações e débitos conhecidos.
+- [Decisões arquiteturais](decisions/README.md): decisões duradouras e seu contexto.
+
+## Documentação relacionada
+
+- [`../README.md`](../README.md): visão curta e entrada do repositório.
+- [`../AGENTS.md`](../AGENTS.md): regras para modificar o projeto.
+- [`../CONTRIBUTING.md`](../CONTRIBUTING.md): fluxo de contribuição.
+- [`../SECURITY.md`](../SECURITY.md): relato responsável de vulnerabilidades.
+- [`../supabase/README.md`](../supabase/README.md): banco, RLS, buckets e migrações.
+- [`../documentacao/README.md`](../documentacao/README.md): entregáveis formais de engenharia de software.
+
+## Regra de manutenção
+
+Cada assunto deve ter uma fonte principal. O README raiz permanece curto; detalhes pertencem aqui ou no diretório responsável. Ao alterar comportamento, configuração, schema, segurança ou operação, atualize o documento canônico na mesma mudança.
+
+Novas decisões arquiteturais relevantes devem ser registradas como ADR em `decisions/`. Notas temporárias e planos sem decisão não devem ser tratados como arquitetura aprovada.

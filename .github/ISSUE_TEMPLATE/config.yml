@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Relatar vulnerabilidade
+    url: https://github.com/pedrotescaro/healplus-web/security/advisories/new
+    about: Use o canal privado para falhas de segurança ou exposição de dados.
+  - name: Documentação técnica
+    url: https://github.com/pedrotescaro/healplus-web/tree/main/docs
+    about: Consulte arquitetura, desenvolvimento, testes e operação antes de abrir uma Issue.
