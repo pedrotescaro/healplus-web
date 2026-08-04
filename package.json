@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
+    "docs:check": "node scripts/check-markdown-links.mjs",
     "doctor": "node scripts/check-environment.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "tsc --noEmit",

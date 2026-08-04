@@ -6,8 +6,10 @@ A estratégia combina validação estática, testes unitários, testes de compon
 
 | Comando | Cobertura |
 | --- | --- |
+| `npm run doctor` | Node.js, npm e configuração pública do ambiente. |
+| `npm run docs:check` | Links Markdown e atualidade dos documentos operacionais. |
 | `npm run lint` | TypeScript estrito e resolução de módulos. |
-| `npm test` | Testes unitários e de componentes com Vitest. |
+| `npm test` | Testes unitários, de componentes e dos utilitários de engenharia. |
 | `npm run test:coverage` | Mesma suíte com relatório de cobertura. |
 | `npm run test:e2e` | Fluxos Playwright em `src/tests/e2e`. |
 | `npm run build` | TypeScript e bundle de produção. |
@@ -15,6 +17,8 @@ A estratégia combina validação estática, testes unitários, testes de compon
 Antes de um Pull Request, execute ao menos:
 
 ```console
+npm run doctor
+npm run docs:check
 npm run lint
 npm test
 npm run build
@@ -84,7 +88,10 @@ Repita após qualquer mudança em RLS, filtros de serviço ou relacionamentos.
 
 ## CI
 
-`.github/workflows/ci.yml` instala com `npm ci` e executa lint, testes e build em pushes e Pull Requests configurados. A CI é necessária, mas não substitui a validação manual de interface, RLS e operação do ambiente.
+`.github/workflows/ci.yml` instala com `npm ci`, verifica ambiente e documentação e
+executa lint, testes e build em pushes e Pull Requests configurados. A CI é
+necessária, mas não substitui a validação manual de interface, RLS e operação do
+ambiente.
 
 ## Dados de teste
 

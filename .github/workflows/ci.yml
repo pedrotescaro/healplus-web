@@ -21,6 +21,8 @@ jobs:
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_ci_synthetic
           VITE_MAX_IMAGE_UPLOAD_MB: "10"
+      - name: Verify Markdown documentation
+        run: npm run docs:check
       - run: npm run lint
       - run: npm run test
       - run: npm run build
