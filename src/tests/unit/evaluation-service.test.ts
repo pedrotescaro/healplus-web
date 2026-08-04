@@ -10,9 +10,10 @@ const supabaseMocks = vi.hoisted(() => {
   const firstEq = vi.fn((_column: string, _value: string) => ({ eq: finalEq }));
   const update = vi.fn((_payload: Record<string, unknown>) => ({ eq: firstEq }));
   const upload = vi.fn();
-  const getPublicUrl = vi.fn(() => ({
-    data: { publicUrl: 'https://example.invalid/synthetic.jpg' }
-  }));
+  const createSignedUrl = vi.fn().mockResolvedValue({
+    data: { signedUrl: 'https://example.invalid/synthetic.jpg' },
+    error: null
+  });
 
   return {
     insert,
@@ -20,9 +21,9 @@ const supabaseMocks = vi.hoisted(() => {
     firstEq,
     update,
     upload,
-    getPublicUrl,
+    createSignedUrl,
     from: vi.fn(() => ({ insert, update })),
-    storageFrom: vi.fn(() => ({ upload, getPublicUrl }))
+    storageFrom: vi.fn(() => ({ upload, createSignedUrl }))
   };
 });
 
@@ -67,12 +68,15 @@ describe('evaluationService', () => {
     supabaseMocks.firstEq.mockClear();
     supabaseMocks.finalEq.mockReset().mockResolvedValue({ error: null });
     supabaseMocks.upload.mockReset().mockResolvedValue({ error: null });
-    supabaseMocks.getPublicUrl.mockClear();
+    supabaseMocks.createSignedUrl.mockReset().mockResolvedValue({
+      data: { signedUrl: 'https://example.invalid/synthetic.jpg' },
+      error: null
+    });
   });
 
   it('salva a avaliação mesmo quando o upload da imagem falha', async () => {
     supabaseMocks.upload.mockResolvedValue({
-      error: { message: 'Firebase Storage não está disponível' }
+      error: { message: 'O armazenamento clínico não está disponível' }
     });
 
     const images: ImageDraft[] = [
@@ -89,7 +93,7 @@ describe('evaluationService', () => {
 
     const result = await createEvaluation('user-1', evaluationValues, images);
 
-    expect(result.imageUploadError).toMatch(/Firebase Storage não está disponível/i);
+    expect(result.imageUploadError).toMatch(/O armazenamento clínico não está disponível/i);
     expect(supabaseMocks.insert).toHaveBeenCalledWith(
       expect.objectContaining({
         patient_id: 'patient-1',
@@ -99,6 +103,34 @@ describe('evaluationService', () => {
     );
   });
 
+  it('persiste apenas o caminho privado e não grava a URL temporária', async () => {
+    const images: ImageDraft[] = [
+      {
+        id: 'image-2',
+        file: new File(['image'], 'ferida.png', { type: 'image/png' }),
+        previewURL: 'blob:test-2',
+        fileName: 'ferida.png',
+        contentType: 'image/png',
+        size: 5,
+        rois: []
+      }
+    ];
+
+    const result = await createEvaluation('user-1', evaluationValues, images);
+
+    expect(result.uploadedImageCount).toBe(1);
+    expect(supabaseMocks.createSignedUrl).toHaveBeenCalled();
+    expect(supabaseMocks.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        images: [
+          expect.objectContaining({
+            storagePath: expect.stringMatching(/^user-1\/patient-1\//),
+            downloadURL: ''
+          })
+        ]
+      })
+    );
+  });
   it('atualiza a avaliação no escopo do usuário sem replicar snapshot clínico', async () => {
     await updateEvaluation('user-1', evaluationValues, 'evaluation-9', [], {
       updatedBy: 'user-1',

@@ -43,6 +43,46 @@ function existingImageFromDraft(image: ImageDraft): WoundImage | null {
   };
 }
 
+async function resolveWoundImage(image: WoundImage): Promise<WoundImage> {
+  if (!image.storagePath) return image;
+
+  const { data, error } = await supabase.storage
+    .from('wound-images')
+    .createSignedUrl(image.storagePath, 60 * 60);
+
+  if (error || !data?.signedUrl) return image;
+  return { ...image, downloadURL: data.signedUrl };
+}
+
+async function mapEvaluationRow(row: any): Promise<Evaluation> {
+  const images = await Promise.all(((row.images || []) as WoundImage[]).map(resolveWoundImage));
+
+  return {
+    id: row.id,
+    patientId: row.patient_id,
+    patientName: row.patient_name || '',
+    date: row.date,
+    woundLocation: row.wound_location || '',
+    woundEtiology: row.wound_etiology || '',
+    painLevel: Number(row.pain_level || 0),
+    exudateAmount: row.exudate_amount || '',
+    exudateType: row.exudate_type || '',
+    borderCharacteristics: row.border_characteristics || '',
+    periwoundSkin: row.periwound_skin || '',
+    infectionSigns: row.infection_signs || [],
+    timers: row.timers || {},
+    comorbidities: row.comorbidities || [],
+    medications: row.medications || [],
+    notes: row.notes || '',
+    images,
+    signature: row.signature || '',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+function imagesForPersistence(images: WoundImage[]): WoundImage[] {
+  return images.map(image => ({ ...image, downloadURL: '' }));
+}
 export function subscribeEvaluations(
   uid: string,
   patientId: string,
@@ -62,26 +102,7 @@ export function subscribeEvaluations(
       return;
     }
 
-    const mapped: Evaluation[] = (data || []).map(row => ({
-      id: row.id,
-      patientId: row.patient_id,
-      patientName: row.patient_name || '',
-      date: row.date,
-      woundLocation: row.wound_location || '',
-      woundEtiology: row.wound_etiology || '',
-      painLevel: Number(row.pain_level || 0),
-      exudateAmount: row.exudate_amount || '',
-      exudateType: row.exudate_type || '',
-      borderCharacteristics: row.border_characteristics || '',
-      periwoundSkin: row.periwound_skin || '',
-      infectionSigns: row.infection_signs || [],
-      timers: row.timers || {},
-      comorbidities: row.comorbidities || [],
-      medications: row.medications || [],
-      notes: row.notes || '',
-      images: row.images || [],
-      signature: row.signature || ''
-    }));
+    const mapped = await Promise.all((data || []).map(mapEvaluationRow));
 
     onData(mapped);
   };
@@ -114,26 +135,7 @@ export async function listEvaluations(uid: string, patientId: string): Promise<E
 
   if (error) throw new Error(error.message);
 
-  return (data || []).map(row => ({
-    id: row.id,
-    patientId: row.patient_id,
-    patientName: row.patient_name || '',
-    date: row.date,
-    woundLocation: row.wound_location || '',
-    woundEtiology: row.wound_etiology || '',
-    painLevel: Number(row.pain_level || 0),
-    exudateAmount: row.exudate_amount || '',
-    exudateType: row.exudate_type || '',
-    borderCharacteristics: row.border_characteristics || '',
-    periwoundSkin: row.periwound_skin || '',
-    infectionSigns: row.infection_signs || [],
-    timers: row.timers || {},
-    comorbidities: row.comorbidities || [],
-    medications: row.medications || [],
-    notes: row.notes || '',
-    images: row.images || [],
-    signature: row.signature || ''
-  }));
+  return Promise.all((data || []).map(mapEvaluationRow));
 }
 
 async function uploadEvaluationImages(uid: string, patientId: string, evaluationId: string, images: ImageDraft[]) {
@@ -151,7 +153,7 @@ async function uploadEvaluationImages(uid: string, patientId: string, evaluation
     if (error) throw new Error(error);
 
     const ext = image.file.name.split('.').pop() || 'png';
-    const storagePath = `${uid}/${generateUUID()}.${ext}`;
+    const storagePath = `${uid}/${patientId}/${evaluationId}/${generateUUID()}.${ext}`;
 
     try {
       const { error: uploadError } = await supabase.storage
@@ -163,14 +165,18 @@ async function uploadEvaluationImages(uid: string, patientId: string, evaluation
 
       if (uploadError) throw uploadError;
 
-      const { data: urlData } = supabase.storage
+      const { data: signedData, error: signedUrlError } = await supabase.storage
         .from('wound-images')
-        .getPublicUrl(storagePath);
+        .createSignedUrl(storagePath, 60 * 60);
+
+      if (signedUrlError || !signedData?.signedUrl) {
+        throw signedUrlError || new Error('Não foi possível autorizar o acesso temporário à imagem.');
+      }
 
       uploaded.push({
         id: image.id,
         storagePath,
-        downloadURL: urlData.publicUrl,
+        downloadURL: signedData.signedUrl,
         fileName: image.file.name,
         contentType: image.file.type,
         size: image.file.size,
@@ -213,7 +219,7 @@ export async function createEvaluation(uid: string, values: EvaluationFormValues
       comorbidities: values.comorbidities || [],
       medications: values.medications || [],
       notes: values.notes || '',
-      images: uploadedImages,
+      images: imagesForPersistence(uploadedImages),
       signature: values.signature || ''
     });
 
@@ -256,7 +262,7 @@ export async function updateEvaluation(
       comorbidities: values.comorbidities || [],
       medications: values.medications || [],
       notes: values.notes || '',
-      images: uploadedImages,
+      images: imagesForPersistence(uploadedImages),
       signature: values.signature || '',
       updated_at: new Date().toISOString()
     })
