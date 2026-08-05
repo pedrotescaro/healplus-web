@@ -40,6 +40,8 @@ As tabelas `users`, `patients`, `evaluations` e `appointments` têm RLS habilita
 
 Avaliações e compromissos verificam também se o paciente relacionado pertence ao usuário atual. O frontend repete filtros por proprietário, mas eles não substituem RLS.
 
+A migração de reparo [`202608040002_repair_clinical_rls_policies.sql`](../supabase/migrations/202608040002_repair_clinical_rls_policies.sql) restaura essas políticas quando um ambiente implantado diverge do repositório. Um erro 403 não deve ser contornado desativando RLS ou ampliando acesso de `anon`; aplique a migração e renove a sessão autenticada.
+
 Ao criar uma tabela clínica:
 
 1. inclua proprietário e relacionamentos;

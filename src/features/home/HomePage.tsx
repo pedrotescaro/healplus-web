@@ -32,58 +32,55 @@ const content = {
     navPlatform: 'Plataforma',
     navFlow: 'Fluxo clínico',
     navSafety: 'Segurança',
-    navPartners: 'Sobre o HEAL+',
     access: 'Acessar',
     signIn: 'Entrar',
     project: 'O projeto',
     technology: 'Tecnologia',
-    heroBadge: 'Sistema independente para acompanhamento de feridas',
-    heroLine1: 'Cuidado inteligente.',
-    heroLine2: 'Evolução visível.',
-    heroDescription: 'O HEAL+ transforma o acompanhamento de feridas em um fluxo claro e independente: cadastro, avaliação clínica, imagem, ROI manual, histórico, comparativo e relatório.',
+    heroBadge: 'Aplicação web independente para acompanhamento de feridas',
+    heroLine1: 'Registre com clareza.',
+    heroLine2: 'Acompanhe com contexto.',
+    heroDescription: 'O HEAL+ reúne pacientes, avaliações clínicas estruturadas, imagens com ROI manual, agenda, histórico, comparação e relatórios em uma única aplicação para o profissional de saúde.',
     heroSecondary: 'Conhecer plataforma',
-    stat1: 'Fluxo clínico centralizado',
-    stat2: 'Imagens e evidências visuais',
-    stat3: 'ROI manual para evidências visuais',
-    stat4: 'Relatórios e histórico longitudinal',
+    stat1: 'Aplicação web independente',
+    stat2: 'Imagens clínicas privadas',
+    stat3: 'Marcação manual de regiões',
+    stat4: 'Histórico longitudinal',
     primaryCta: 'Acessar área clínica',
     flowEyebrow: 'Um fluxo, todo o contexto',
     flowTitle: 'Da primeira avaliação ao relatório, sem perder a continuidade.',
     flowText:
-      'Cada etapa mantém o contexto anterior visível, reduz retrabalho e ajuda a equipe a documentar decisões com consistência.',
-    platformEyebrow: 'Experiência clínica',
-    platformTitle: 'Informação certa, no momento em que a equipe precisa.',
+      'Cada etapa preserva o vínculo entre paciente, avaliação e imagem para que o profissional registre e consulte a evolução em um só lugar.',
+    platformEyebrow: 'Registro e acompanhamento',
+    platformTitle: 'Informações organizadas para acompanhar cada paciente.',
     platformText:
       'Uma interface criada para leitura rápida, registro responsável e comparação longitudinal, mantendo a avaliação e a conduta sob responsabilidade profissional.',
     cardTimeline: 'Linha do tempo clara',
-    cardTimelineText: 'Avaliações, imagens e condutas organizadas em sequência para facilitar a revisão do caso.',
+    cardTimelineText: 'Avaliações e imagens organizadas em sequência para facilitar a consulta do histórico.',
     cardImages: 'Evidência visual comparável',
     cardImagesText: 'Demarcação de região de interesse e imagens lado a lado para acompanhar mudanças ao longo do tempo.',
     cardReports: 'Documentação consistente',
     cardReportsText: 'Relatórios estruturados para revisão profissional e continuidade do acompanhamento.',
-    safetyEyebrow: 'Segurança clínica e privacidade',
-    safetyTitle: 'Tecnologia para apoiar o cuidado — com limites claros.',
+    safetyEyebrow: 'Privacidade e responsabilidade',
+    safetyTitle: 'Dados protegidos e limites claros para o uso profissional.',
     safetyText:
-      'O Heal+ organiza evidências e oferece suporte à análise. A avaliação, a interpretação e a conduta permanecem sob responsabilidade profissional.',
+      'O HEAL+ apoia o registro e a documentação do acompanhamento. Não realiza diagnóstico, prescrição ou decisão clínica: avaliação, interpretação e conduta permanecem sob responsabilidade profissional.',
     safetyItem1: 'Minimização de dados e acesso autenticado',
     safetyItem2: 'Histórico rastreável e isolamento por usuário',
     safetyItem3: 'Sem diagnóstico automatizado ou substituição da decisão profissional',
     references: 'Ver referências técnicas',
-    partnersEyebrow: 'Independente por definição',
-    partnersTitle: 'O HEAL+ funciona como um produto próprio, com foco exclusivo no acompanhamento de feridas.',
     faqEyebrow: 'FAQ',
     faqTitle: 'Perguntas frequentes.',
-    faqDescription: 'Respostas rápidas sobre o Heal+, acesso ao módulo e uso na rotina clínica.',
+    faqDescription: 'Respostas rápidas sobre o HEAL+, seu funcionamento e os limites da aplicação.',
     faq1: 'O HEAL+ depende de outra plataforma?',
     faqA1: 'Não. O HEAL+ é um sistema web independente. Para operar, utiliza apenas sua própria aplicação e um projeto Supabase configurado pela equipe responsável.',
     faq2: 'Preciso de equipamento especial?',
-    faqA2: 'Não. O registro de imagens pode ser realizado utilizando a câmera nativa de dispositivos móveis como tablets e smartphones da instituição.',
+    faqA2: 'Não. Em dispositivos compatíveis, o profissional pode selecionar uma imagem ou utilizar a câmera do celular ou tablet pelo navegador.',
     faq3: 'Os dados dos pacientes ficam seguros?',
-    faqA3: 'Sim. A aplicação foi desenhada considerando LGPD, anonimização e RBAC (Role-Based Access Control) robustos.',
+    faqA3: 'Os registros exigem autenticação, são isolados por usuário no banco e as imagens clínicas ficam em armazenamento privado, acessadas por URLs temporárias. A operação real ainda exige configuração e validação de segurança do ambiente.',
     faq4: 'O HEAL+ realiza diagnóstico automatizado?',
     faqA4: 'Não. O sistema organiza registros, imagens, ROI, histórico e relatórios. Avaliação, interpretação e conduta pertencem ao profissional de saúde.',
     finalEyebrow: 'Pronto para começar?',
-    finalTitle: 'Transforme registros dispersos em uma evolução clínica compreensível.',
+    finalTitle: 'Centralize o registro e acompanhe a evolução de cada ferida com mais contexto.',
     finalCta: 'Entrar no Heal+',
     footerText: 'Sistema web independente para registro, acompanhamento e documentação longitudinal de feridas.',
     copyright: 'Acompanhamento de feridas com organização, privacidade e continuidade.'
@@ -92,58 +89,55 @@ const content = {
     navPlatform: 'Platform',
     navFlow: 'Clinical flow',
     navSafety: 'Safety',
-    navPartners: 'About HEAL+',
     access: 'Access',
     signIn: 'Sign in',
     project: 'The project',
     technology: 'Technology',
-    heroBadge: 'Independent wound monitoring system',
-    heroLine1: 'Smart care.',
-    heroLine2: 'Visible evolution.',
-    heroDescription: 'HEAL+ turns wound monitoring into a clear, independent workflow: patient registration, clinical assessment, imaging, manual ROI, history, comparison and reporting.',
+    heroBadge: 'Independent web application for wound monitoring',
+    heroLine1: 'Record with clarity.',
+    heroLine2: 'Monitor with context.',
+    heroDescription: 'HEAL+ brings patients, structured clinical assessments, images with manual ROI, scheduling, history, comparison and reports together in one application for healthcare professionals.',
     heroSecondary: 'Discover platform',
-    stat1: 'Centralized clinical flow',
-    stat2: 'Images and visual evidence',
-    stat3: 'Manual ROI for visual evidence',
-    stat4: 'Reports and longitudinal history',
+    stat1: 'Independent web application',
+    stat2: 'Private clinical images',
+    stat3: 'Manual region marking',
+    stat4: 'Longitudinal history',
     primaryCta: 'Access clinical area',
     flowEyebrow: 'One flow, full context',
     flowTitle: 'From the first assessment to the report, without losing continuity.',
     flowText:
-      'Each step keeps previous context visible, reduces rework and helps teams document decisions consistently.',
-    platformEyebrow: 'Clinical experience',
-    platformTitle: 'The right information when the team needs it.',
+      'Each step preserves the link between patient, assessment and image so the professional can record and review progress in one place.',
+    platformEyebrow: 'Recording and monitoring',
+    platformTitle: 'Organized information for monitoring each patient.',
     platformText:
       'An interface designed for quick reading, responsible records and longitudinal comparison, while assessment and care decisions remain with the professional.',
     cardTimeline: 'A clear timeline',
-    cardTimelineText: 'Assessments, images and decisions arranged in sequence to make case review easier.',
+    cardTimelineText: 'Assessments and images arranged in sequence to make history review easier.',
     cardImages: 'Comparable visual evidence',
     cardImagesText: 'Region-of-interest marking and side-by-side images to follow changes over time.',
     cardReports: 'Consistent documentation',
     cardReportsText: 'Structured reports for professional review and continuity of monitoring.',
-    safetyEyebrow: 'Clinical safety and privacy',
-    safetyTitle: 'Technology that supports care — with clear boundaries.',
+    safetyEyebrow: 'Privacy and responsibility',
+    safetyTitle: 'Protected data and clear boundaries for professional use.',
     safetyText:
-      'Heal+ organizes evidence and supports analysis. Assessment, interpretation and care decisions remain with healthcare professionals.',
+      'HEAL+ supports wound monitoring records and documentation. It does not provide diagnoses, prescriptions or clinical decisions: assessment, interpretation and care decisions remain with healthcare professionals.',
     safetyItem1: 'Data minimization and authenticated access',
     safetyItem2: 'Traceable history and per-user isolation',
     safetyItem3: 'No automated diagnosis or replacement of professional decisions',
     references: 'View technical references',
-    partnersEyebrow: 'Independent by design',
-    partnersTitle: 'HEAL+ operates as its own product, focused exclusively on wound monitoring.',
     faqEyebrow: 'FAQ',
     faqTitle: 'Frequently asked questions.',
-    faqDescription: 'Quick answers about Heal+, clinical module access and daily use.',
+    faqDescription: 'Quick answers about HEAL+, how it works and the application boundaries.',
     faq1: 'Does HEAL+ depend on another platform?',
     faqA1: 'No. HEAL+ is an independent web system. It only requires its own application and a Supabase project configured by the responsible team.',
     faq2: 'Do I need special equipment?',
-    faqA2: 'No. Images can be captured using the native camera on compatible institutional mobile devices such as tablets and smartphones.',
+    faqA2: 'No. On compatible devices, professionals can select an image or use a phone or tablet camera through the browser.',
     faq3: 'Is patient data protected?',
-    faqA3: 'Yes. The application was designed with privacy, anonymization and robust role-based access control in mind.',
+    faqA3: 'Records require authentication and are isolated per user in the database. Clinical images use private storage and temporary URLs. Real-world operation still requires environment security configuration and validation.',
     faq4: 'Does HEAL+ provide automated diagnoses?',
     faqA4: 'No. The system organizes records, images, ROI, history and reports. Assessment, interpretation and care decisions belong to the healthcare professional.',
     finalEyebrow: 'Ready to begin?',
-    finalTitle: 'Turn scattered records into understandable clinical progress.',
+    finalTitle: 'Centralize records and monitor each wound over time with more context.',
     finalCta: 'Sign in to Heal+',
     footerText: 'Independent web system for wound registration, longitudinal monitoring and documentation.',
     copyright: 'Wound monitoring with organization, privacy and continuity.'
@@ -191,8 +185,7 @@ export default function HomePage() {
   const navItems = [
     { href: '#plataforma', label: t.navPlatform },
     { href: '#fluxo', label: t.navFlow },
-    { href: '#seguranca', label: t.navSafety },
-    { href: '#sobre', label: t.navPartners }
+    { href: '#seguranca', label: t.navSafety }
   ];
 
   const closeMenu = () => setMobileMenuOpen(false);
@@ -203,10 +196,10 @@ export default function HomePage() {
   };
 
   const heroStats = [
-    { value: '01', label: t.stat1 },
-    { value: 'ROI', label: t.stat2 },
+    { value: 'WEB', label: t.stat1 },
+    { value: 'RLS', label: t.stat2 },
     { value: 'ROI', label: t.stat3 },
-    { value: 'PDF', label: t.stat4 }
+    { value: 'HIST', label: t.stat4 }
   ];
 
   return (
@@ -226,9 +219,6 @@ export default function HomePage() {
         <div className={`flex w-full items-center justify-between transition-[padding] duration-500 ease-out ${isScrolled ? 'px-4 py-3 sm:px-6' : 'px-4 py-5 sm:px-10'}`}>
           <Link to="/" className="group flex items-center gap-3" aria-label="Heal+ — início">
             <img src="/images/Logo_final_modobranco.png" alt="Heal+" className="h-8 w-auto shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-9" />
-            <span className={`hidden items-center gap-2 border-l pl-3 font-mono text-[10px] uppercase tracking-widest xl:inline-flex ${theme === 'dark' ? 'border-white/15 text-slate-400' : 'border-slate-300 font-semibold text-slate-600'}`}>
-              SISTEMA INDEPENDENTE
-            </span>
           </Link>
 
           <div className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -412,25 +402,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="sobre" className="border-b border-slate-200 bg-white py-20 dark:border-white/10 dark:bg-[#111111]">
-          <div className="mx-auto max-w-7xl px-5 text-center md:px-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-cyan-700 dark:text-heal-blue">{t.partnersEyebrow}</p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-headline text-3xl font-extrabold tracking-[-0.035em] text-slate-950 dark:text-white md:text-4xl">{t.partnersTitle}</h2>
-            <div className="mt-12 grid overflow-hidden rounded-[2rem] border border-slate-200 sm:grid-cols-3 dark:border-white/10">
-              {[
-                [language === 'pt' ? 'Produto próprio' : 'Standalone product', language === 'pt' ? 'Identidade, navegação e operação sem dependência de outra plataforma.' : 'Identity, navigation and operation without dependence on another platform.'],
-                [language === 'pt' ? 'Dados organizados' : 'Organized data', language === 'pt' ? 'Pacientes, avaliações, imagens, agenda e relatórios reunidos no mesmo fluxo.' : 'Patients, assessments, images, schedule and reports in one workflow.'],
-                [language === 'pt' ? 'Foco profissional' : 'Professional focus', language === 'pt' ? 'Apoio à documentação clínica, sem diagnóstico ou conduta automatizada.' : 'Clinical documentation support without automated diagnosis or care decisions.']
-              ].map(([title, text], index) => (
-                <article key={title} className={`min-h-40 bg-slate-50 p-8 text-left transition-colors hover:bg-heal-blue/5 dark:bg-white/[0.025] ${index > 0 ? 'border-t border-slate-200 dark:border-white/10 sm:border-l sm:border-t-0' : ''}`}>
-                  <p className="text-sm font-black text-slate-950 dark:text-white">{title}</p>
-                  <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-400">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="faq" className="border-t border-slate-100 bg-white py-[4.5rem] text-slate-800 dark:border-white/10 dark:bg-[#111111] dark:text-white">
           <div className="mx-auto max-w-5xl px-5 md:px-8">
             <div className="text-center">
@@ -505,7 +476,6 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#41B6E6]">{t.access}</p>
                 <div className="mt-4 space-y-3">
                   <Link to="/login" className="block text-sm font-medium text-slate-600 transition-colors hover:text-[#41B6E6] dark:text-zinc-400">{t.primaryCta}</Link>
-                  <a href="#sobre" onClick={event => handleScroll(event, 'sobre')} className="block text-sm font-medium text-slate-600 transition-colors hover:text-[#41B6E6] dark:text-zinc-400">{t.navPartners}</a>
                 </div>
               </div>
             </div>
