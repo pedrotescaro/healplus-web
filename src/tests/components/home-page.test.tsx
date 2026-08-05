@@ -34,13 +34,16 @@ describe('landing page', () => {
     });
   });
 
-  it('apresenta a proposta clínica e o acesso principal', () => {
-    render(<HomePage />, { wrapper: MemoryRouter });
+  it('apresenta a proposta independente e o acesso principal', () => {
+    const { container } = render(<HomePage />, { wrapper: MemoryRouter });
 
-    expect(screen.getByRole('heading', { name: /cuidado inteligente.*evolução visível/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /registre com clareza.*acompanhe com contexto/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /acessar área clínica/i })[0]).toHaveAttribute('href', '/login');
-    expect(screen.getByText(/fluxo clínico centralizado/i)).toBeInTheDocument();
-    expect(screen.getByText(/sem diagnóstico ou conduta automatizada/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/aplicação web independente/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/sem diagnóstico automatizado ou substituição da decisão profissional/i)).toBeInTheDocument();
+    expect(container.querySelector('#sobre')).not.toBeInTheDocument();
+    expect(screen.queryByText(/apoio institucional/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/pesquisa aplicada conectada ao ecossistema/i)).not.toBeInTheDocument();
   });
 
   it('permite alternar o conteúdo para inglês', async () => {
@@ -49,7 +52,7 @@ describe('landing page', () => {
 
     await user.click(screen.getByRole('button', { name: /mudar idioma para inglês/i }));
 
-    expect(screen.getByRole('heading', { name: /smart care.*visible evolution/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /record with clarity.*monitor with context/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /change language to portuguese/i })).toBeInTheDocument();
   });
 });
