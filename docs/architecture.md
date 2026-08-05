@@ -105,7 +105,11 @@ erDiagram
     }
 ```
 
-O schema completo está na migração versionada. Os campos `patient_name` em avaliações e compromissos são snapshots de apresentação; o vínculo de autoridade continua sendo `patient_id` mais o proprietário.
+As migrações versionadas são a fonte executável do schema. O
+[dicionário de dados](data-dictionary.md) detalha campos, definições SQL,
+relacionamentos, contratos JSON e sensibilidade. Os campos `patient_name` em
+avaliações e compromissos são snapshots de apresentação; o vínculo de autoridade
+continua sendo `patient_id` mais o proprietário.
 
 ## Fluxo de autenticação
 

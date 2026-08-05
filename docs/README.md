@@ -5,6 +5,7 @@ Este diretório é a fonte canônica para arquitetura, operação e manutenção
 ## Guias
 
 - [Arquitetura](architecture.md): contexto, módulos, rotas, dados e fluxos principais.
+- [Dicionário de dados](data-dictionary.md): tabelas, campos, contratos JSON, relacionamentos e classificação dos dados persistidos.
 - [Desenvolvimento local](development.md): requisitos, configuração, Supabase e comandos.
 - [Testes](testing.md): estratégia, matriz de validação, CI e checklist manual.
 - [Segurança e privacidade](security-and-privacy.md): dados sensíveis, fronteiras de confiança e controles.
@@ -34,7 +35,11 @@ responsável, a última revisão e o intervalo máximo de revisão dos documento
 operacionais. Ao revisar um documento, atualize `lastReviewed` no mesmo Pull
 Request; uma troca de responsabilidade também deve ser registrada no manifesto.
 
-Execute `npm run docs:check` antes do Pull Request. O comando valida todos os
+Execute `npm run docs:check` e `npm run docs:data:check` antes do Pull Request. O primeiro comando valida todos os
 destinos relativos dos arquivos Markdown e bloqueia documentos operacionais sem
 responsável, inexistentes ou com revisão vencida. A CI executa a mesma verificação
 e informa o arquivo, a linha e o destino inválido quando encontra uma falha.
+
+O segundo compara o dicionário de dados com todas as migrações e com o Markdown
+gerado. Ao criar uma migração, atualize `data-dictionary.json` e execute
+`npm run docs:data:refresh` na mesma mudança.

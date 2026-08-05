@@ -23,6 +23,8 @@ jobs:
           VITE_MAX_IMAGE_UPLOAD_MB: "10"
       - name: Verify Markdown documentation
         run: npm run docs:check
+      - name: Verify persisted data dictionary
+        run: npm run docs:data:check
       - run: npm run lint
       - run: npm run test
       - run: npm run build

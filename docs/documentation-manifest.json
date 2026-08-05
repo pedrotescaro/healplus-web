@@ -23,6 +23,13 @@
       "purpose": "Private vulnerability reporting and secure configuration guidance."
     },
     {
+      "path": "docs/data-dictionary.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-05",
+      "reviewEveryDays": 90,
+      "purpose": "Persisted tables, fields, JSON contracts, relationships, and data classifications."
+    },
+    {
       "path": "docs/deployment.md",
       "owner": "@grupohealplus",
       "lastReviewed": "2026-08-04",

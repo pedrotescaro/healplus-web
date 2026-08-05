@@ -8,6 +8,7 @@ A estratégia combina validação estática, testes unitários, testes de compon
 | --- | --- |
 | `npm run doctor` | Node.js, npm e configuração pública do ambiente. |
 | `npm run docs:check` | Links Markdown e atualidade dos documentos operacionais. |
+| `npm run docs:data:check` | Correspondência entre migrações, dicionário canônico e Markdown gerado. |
 | `npm run lint` | TypeScript estrito e resolução de módulos. |
 | `npm test` | Testes unitários, de componentes e dos utilitários de engenharia. |
 | `npm run test:coverage` | Mesma suíte com relatório de cobertura. |
@@ -19,6 +20,7 @@ Antes de um Pull Request, execute ao menos:
 ```console
 npm run doctor
 npm run docs:check
+npm run docs:data:check
 npm run lint
 npm test
 npm run build
@@ -58,6 +60,7 @@ Os cenários críticos incluem login, stepper acessível, sessão ausente em dee
 | Sessão/autenticação | sessão ausente, expirada, troca rápida e acesso cruzado; |
 | Imagem/ROI | validação de arquivo, caminho privado, URL temporária e desenho manual; |
 | Migração/RLS | projeto de desenvolvimento com dois usuários e tentativa cruzada; |
+| Dicionário ou contrato persistido | `npm run docs:data:check` e teste dos utilitários; |
 | Mudança visual | desktop, móvel, tema claro/escuro e movimento reduzido; |
 
 ## Teste manual de segurança entre usuários
