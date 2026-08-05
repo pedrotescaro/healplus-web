@@ -21,6 +21,7 @@ Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
 - dashboard, agenda, relatórios e comparação;
 - Realtime para pacientes, avaliações e compromissos;
 - migração inicial com tabelas, índices, RLS, Storage e publicação Realtime;
+- migração idempotente para reparar políticas RLS divergentes em ambientes implantados;
 - testes unitários, de componentes e smoke E2E;
 - CI com lint, testes e build;
 - documentação formal de engenharia de software.

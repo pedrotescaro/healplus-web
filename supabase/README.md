@@ -5,6 +5,7 @@ Este diretório versiona a infraestrutura de dados necessária ao HEAL+: tabelas
 ## Migrações
 
 - [`migrations/202608030001_initial_schema.sql`](migrations/202608030001_initial_schema.sql): schema inicial independente do HEAL+.
+- [`migrations/202608040002_repair_clinical_rls_policies.sql`](migrations/202608040002_repair_clinical_rls_policies.sql): reparo idempotente das políticas RLS de perfil e dados clínicos.
 
 A migração cria:
 
@@ -28,6 +29,18 @@ supabase db push
 ```
 
 Ou abra o SQL Editor, revise e execute a migração inteira no ambiente correto. A chave pública do frontend não pode aplicar DDL.
+
+## Reparar erro 403 de RLS
+
+Quando o frontend receber `new row violates row-level security policy`, aplique todas as migrações pendentes no projeto correspondente a `VITE_SUPABASE_URL`. A migração de reparo recria somente as políticas versionadas, não altera registros clínicos e aceita identificadores `uuid` ou `text` de schemas anteriores:
+
+```console
+supabase db push
+```
+
+No SQL Editor, também é possível revisar e executar [`migrations/202608040002_repair_clinical_rls_policies.sql`](migrations/202608040002_repair_clinical_rls_policies.sql). Depois, encerre e inicie a sessão do usuário para renovar o token antes de repetir o cadastro com dados sintéticos.
+
+Rollback: reaplique as políticas da migração inicial. Não desative RLS e não crie uma política permissiva para `anon`.
 
 ## Verificar
 
