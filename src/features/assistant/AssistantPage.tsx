@@ -35,20 +35,20 @@ type Thread = {
 
 const suggestions = [
   {
-    title: 'Preparar avaliação',
-    text: 'Me ajude a montar um checklist de registro antes de iniciar uma avaliação.'
+    title: 'Classificar tecido',
+    text: 'Como classificar o tecido no protocolo TIMERS?'
   },
   {
-    title: 'Conferir relatório',
-    text: 'Quais dados devo conferir antes de gerar um relatório?'
+    title: 'Sinais de infecção',
+    text: 'Quais sinais indicam infecção local em ferida crônica?'
   },
   {
-    title: 'Comparar evolução',
-    text: 'Como comparar duas avaliações do mesmo paciente sem perder contexto?'
+    title: 'Escolher cobertura',
+    text: 'Quais critérios registrar sobre cobertura e exsudato moderado?'
   },
   {
-    title: 'Padronizar ROI',
-    text: 'Como manter o registro manual do ROI consistente entre avaliações?'
+    title: 'Padronizar o ROI',
+    text: 'Como registrar o ROI manual de forma consistente?'
   }
 ];
 
@@ -283,7 +283,7 @@ export function AssistantPage() {
   );
 
   return (
-    <div className="flex min-h-[calc(100svh-4rem)] min-w-0 flex-1 overflow-hidden bg-white text-heal-ink dark:bg-[#0c0c0e] dark:text-white lg:min-h-screen">
+    <div className="flex min-h-full min-w-0 flex-1 overflow-hidden bg-white text-heal-ink dark:bg-[#0c0c0e] dark:text-white lg:min-h-screen">
       <aside
         className={`fixed inset-y-0 left-0 z-50 flex w-[86%] max-w-[300px] shrink-0 flex-col overflow-hidden border-r border-heal-line bg-white transition-transform duration-300 dark:border-zinc-800 dark:bg-zinc-950 lg:static lg:z-auto lg:max-w-none lg:bg-heal-canvas/35 lg:dark:bg-zinc-950/40 lg:transition-[width] ${
           historyOpen ? 'translate-x-0 lg:w-[264px]' : '-translate-x-full lg:w-0 lg:border-r-0'
@@ -375,7 +375,7 @@ export function AssistantPage() {
       )}
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-2.5 border-b border-heal-line px-3 py-3 dark:border-zinc-800 sm:gap-3 lg:px-6">
+        <header className="flex min-h-[56px] items-center gap-2.5 border-b border-heal-line bg-white px-4 py-2.5 dark:border-zinc-800 dark:bg-[#0c0c0e] sm:gap-3 lg:px-6 lg:py-3">
           {!historyOpen && (
             <button
               type="button"
@@ -394,7 +394,7 @@ export function AssistantPage() {
               {activeThread?.title ?? 'Assistente Heal+'}
             </h1>
             <p className="truncate text-xs font-medium text-heal-muted dark:text-zinc-500">
-              Apoio documental sobre registros, relatórios e continuidade
+              Apoio clínico sobre as avaliações registradas
             </p>
           </div>
           <span className="hidden items-center gap-2 rounded-full border border-heal-line bg-white px-3 py-1.5 text-xs font-bold text-heal-muted dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 sm:inline-flex">
@@ -405,23 +405,23 @@ export function AssistantPage() {
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto">
           {messages.length === 0 ? (
-            <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center px-5 pb-44 pt-12 text-center lg:pb-12">
-              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-heal-softBlue text-heal-blue dark:bg-heal-blue/10">
-                <Sparkles className="h-7 w-7" />
+            <div className="mx-auto flex min-h-full max-w-2xl flex-col items-center justify-start px-4 pb-[10.5rem] pt-9 text-center sm:px-5 lg:justify-center lg:pb-12 lg:pt-12">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-heal-softBlue text-heal-blue dark:bg-heal-blue/10 lg:h-16 lg:w-16">
+                <Sparkles className="h-6 w-6 lg:h-7 lg:w-7" />
               </span>
-              <h2 className="mt-6 text-2xl font-black tracking-tight text-heal-ink dark:text-white">
+              <h2 className="mt-5 text-base font-black tracking-tight text-heal-ink dark:text-white lg:mt-6 lg:text-2xl">
                 Como posso ajudar hoje?
               </h2>
-              <p className="mt-3 max-w-md text-sm font-medium leading-6 text-heal-muted dark:text-zinc-400">
-                Pergunte sobre preenchimento de avaliações, organização de relatórios, comparação de registros ou padronização do histórico.
+              <p className="mt-3 max-w-[300px] text-sm font-medium leading-6 text-heal-muted dark:text-zinc-400 lg:max-w-md">
+                Pergunte sobre avaliações, protocolo TIMERS, coberturas ou evolução das feridas registradas.
               </p>
-              <div className="mt-8 grid w-full gap-3 sm:grid-cols-2">
+              <div className="mt-7 grid w-full gap-2.5 sm:grid-cols-2 lg:mt-8 lg:gap-3">
                 {suggestions.map(suggestion => (
                   <button
                     key={suggestion.title}
                     type="button"
                     onClick={() => send(suggestion.text)}
-                    className="rounded-2xl border border-heal-line bg-white p-4 text-left transition-colors hover:border-heal-blue hover:bg-heal-softBlue/45 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-heal-blue/10"
+                    className="rounded-2xl border border-heal-line bg-white px-4 py-3 text-left transition-colors hover:border-heal-blue hover:bg-heal-softBlue/45 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-heal-blue/10 lg:p-4"
                   >
                     <span className="block text-sm font-black text-heal-ink dark:text-white">{suggestion.title}</span>
                     <span className="mt-1 block text-xs font-medium leading-5 text-heal-muted dark:text-zinc-400">{suggestion.text}</span>
@@ -529,7 +529,7 @@ export function AssistantPage() {
                     send(draft);
                   }
                 }}
-                placeholder="Escreva sua dúvida sobre os registros..."
+                placeholder="Escreva sua dúvida clínica..."
                 className="max-h-[200px] w-full resize-none bg-transparent px-3.5 py-2.5 text-sm font-medium leading-6 text-heal-ink placeholder:text-heal-muted focus:outline-none dark:text-white dark:placeholder:text-zinc-500"
               />
 

@@ -54,6 +54,11 @@ const moreMenuItems: NavItemConfig[] = [
   { to: '/settings', label: 'Configurações', icon: Settings, match: 'exact' }
 ];
 
+const mobileDrawerItems: NavItemConfig[] = [
+  ...navItems.slice(5),
+  ...moreMenuItems
+];
+
 /* ──────────────────────────────────────────────
    Helpers
    ────────────────────────────────────────────── */
@@ -292,18 +297,12 @@ function SidebarContent({ onNavigate, variant = 'desktop' }: { onNavigate?: () =
 
         {/* Navigation — flat list like DevDeck */}
         <nav className="flex flex-col gap-0.5">
-          {navItems.map(item => (
+          {(variant === 'mobile' ? mobileDrawerItems : navItems).map(item => (
             <NavLink key={item.to} item={item} onClick={onNavigate} />
           ))}
-          {variant === 'mobile' ? (
-            <div className="mt-1 border-t border-heal-line/70 pt-1 dark:border-zinc-800/70">
-              {moreMenuItems.map(item => (
-                <NavLink key={item.to} item={item} onClick={onNavigate} />
-              ))}
-            </div>
-          ) : (
+          {variant === 'desktop' ? (
             <MoreDropdown onNavigate={onNavigate} />
-          )}
+          ) : null}
         </nav>
       </div>
 
@@ -339,7 +338,7 @@ function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-heal-line dark:border-zinc-800 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 flex items-center justify-around lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex min-h-[72px] items-center justify-around border-t border-heal-line bg-white/95 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_30px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-[0_-12px_30px_rgba(0,0,0,0.28)]"
     >
       {mobileNavItems.map(item => {
         const Icon = item.icon;
@@ -388,7 +387,7 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             aria-label="Fechar menu"
             onClick={() => setIsOpen(false)}
           />
-          <aside className="relative h-full w-[min(86vw,320px)] min-w-[280px] border-r border-heal-line dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-lg">
+          <aside aria-label="Menu móvel" className="relative h-full w-[min(86vw,320px)] min-w-[280px] border-r border-heal-line dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-lg">
             <button
               type="button"
               className="absolute right-3 top-3 z-10 rounded-xl bg-white/80 dark:bg-zinc-900 p-2 text-heal-muted shadow-sm"

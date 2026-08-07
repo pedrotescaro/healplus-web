@@ -11,8 +11,10 @@ describe('AssistantPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Assistente Heal+' })).toBeInTheDocument();
     expect(screen.getByText('Como posso ajudar hoje?')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Preparar avaliação/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Conferir relatório/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Classificar tecido/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Sinais de infecção/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Escolher cobertura/i })).toBeInTheDocument();
+    expect(screen.queryByText(/Sugira coberturas/i)).not.toBeInTheDocument();
     expect(screen.getByText(CLINICAL_DISCLAIMER)).toBeInTheDocument();
   });
 
@@ -20,7 +22,7 @@ describe('AssistantPage', () => {
     const user = userEvent.setup();
     render(<AssistantPage />);
 
-    await user.type(screen.getByPlaceholderText('Escreva sua dúvida sobre os registros...'), 'Como revisar um relatório?');
+    await user.type(screen.getByPlaceholderText('Escreva sua dúvida clínica...'), 'Como revisar um relatório?');
     await user.click(screen.getByRole('button', { name: 'Enviar mensagem' }));
 
     expect(screen.getAllByText('Como revisar um relatório?').length).toBeGreaterThan(0);
