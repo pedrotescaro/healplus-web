@@ -55,7 +55,7 @@ export function AppShell() {
           Página atual: {currentClinicalRouteLabel(pathname)}
         </p>
         <main
-          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden outline-none"
+          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-x-hidden overflow-y-auto pb-20 outline-none lg:pb-0"
           ref={mainRef}
           tabIndex={-1}
         >

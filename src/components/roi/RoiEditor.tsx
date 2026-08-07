@@ -147,7 +147,7 @@ export function RoiEditor({ open, imageUrl, initialRois, onClose, onSave }: RoiE
                     key={roi.id}
                     className={`rounded-xl border p-2 transition ${
                       roi.id === activeRoi?.id
-                        ? 'border-heal-blue bg-blue-50 dark:bg-blue-950/30'
+                        ? 'border-heal-blue bg-heal-softBlue dark:bg-heal-blue/10'
                         : 'border-heal-line bg-white dark:border-zinc-800 dark:bg-zinc-900'
                     }`}
                   >
