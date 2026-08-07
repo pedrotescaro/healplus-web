@@ -69,7 +69,7 @@ export function AuthCallbackPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white text-slate-950 dark:bg-[#111111] dark:text-white">
+    <main className="flex min-h-screen items-center justify-center bg-heal-softBlue text-slate-950 dark:bg-[#111111] dark:text-white">
       <Loader />
     </main>
   );
