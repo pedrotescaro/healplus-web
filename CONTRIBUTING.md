@@ -62,6 +62,7 @@ Antes do Pull Request:
 ```console
 npm run doctor
 npm run docs:check
+npm run docs:data:check
 npm run lint
 npm test
 npm run build
@@ -72,6 +73,7 @@ Execute `npm run test:e2e` para alterações que atravessam páginas, autentica�
 ## Banco, Storage e segurança
 
 - Crie uma nova migração para cada mudança de schema.
+- Atualize `docs/data-dictionary.json` e execute `npm run docs:data:refresh` na mesma mudança de schema ou contrato persistido.
 - Inclua RLS, políticas e índices junto das tabelas clínicas.
 - Não grave URLs temporárias de fotografias no banco.
 - Não afrouxe uma política para fazer a interface funcionar; corrija o vínculo ou a consulta.

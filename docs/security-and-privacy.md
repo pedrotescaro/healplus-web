@@ -11,6 +11,10 @@ Este documento descreve os controles implementados e as obrigações de desenvol
 | Clínico sensível | paciente, contato, avaliação, imagem, ROI, agenda, assinatura e notas | autenticação, RLS, mínimo acesso e evidência sanitizada; |
 | Segredo | `service_role`, senha de banco, token privado | nunca entra no frontend, Git, Issue, log ou screenshot; |
 
+O [dicionário de dados](data-dictionary.md) aplica essas classes a cada tabela,
+coluna, campo JSON e bucket persistido. A classificação deve ser revisada junto de
+toda mudança de schema ou contrato.
+
 ## Fronteiras de confiança
 
 ```mermaid
@@ -49,7 +53,8 @@ Ao criar uma tabela clínica:
 3. crie políticas para as operações necessárias;
 4. adicione índices para os filtros de autorização;
 5. teste com dois usuários;
-6. documente a migração.
+6. atualize `docs/data-dictionary.json` e execute `npm run docs:data:refresh`;
+7. documente compatibilidade e rollback da migração.
 
 ## Imagens
 

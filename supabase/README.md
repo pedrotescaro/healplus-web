@@ -2,6 +2,10 @@
 
 Este diretório versiona a infraestrutura de dados necessária ao HEAL+: tabelas, relacionamentos, índices, RLS, buckets, políticas e publicação Realtime.
 
+O [dicionário de dados](../docs/data-dictionary.md) apresenta os campos,
+contratos JSON, relacionamentos e classificações de sensibilidade correspondentes.
+As migrações permanecem a fonte executável do schema.
+
 ## Migrações
 
 - [`migrations/202608030001_initial_schema.sql`](migrations/202608030001_initial_schema.sql): schema inicial independente do HEAL+.
@@ -80,6 +84,8 @@ where id in ('wound-images', 'profile-photos');
 - adicione RLS e políticas junto de nova tabela clínica;
 - inclua índice para filtros de autorização;
 - documente compatibilidade e rollback;
+- atualize `docs/data-dictionary.json` e execute `npm run docs:data:refresh`;
+- confirme a correspondência com `npm run docs:data:check`;
 - teste primeiro em desenvolvimento ou homologação.
 
 ## Segurança
