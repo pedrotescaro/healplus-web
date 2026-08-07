@@ -4,7 +4,11 @@ O HEAL+ gera uma aplicação estática em `dist/` e usa Supabase como backend ge
 
 ## Ambientes
 
-Use projetos Supabase separados:
+Use a estratégia versionada em [environments.md](environments.md). Ela define a
+finalidade, o proprietário operacional, os dados permitidos, as credenciais e os
+redirects de desenvolvimento, homologação (staging) e produção.
+
+Resumo obrigatório:
 
 | Ambiente | Dados | Finalidade |
 | --- | --- | --- |
@@ -12,7 +16,9 @@ Use projetos Supabase separados:
 | Homologação | sintéticos representativos | testes de fluxo, RLS e aceite; |
 | Produção | dados autorizados | operação real com controles, backup e monitoramento; |
 
-Não aponte um build local ou preview para produção por conveniência.
+Não aponte um build local ou preview para produção por conveniência. Também não
+reutilize projeto Supabase, chave pública, OAuth app, bucket ou Redirect URL entre
+ambientes.
 
 ## Pré-requisitos
 
@@ -33,7 +39,9 @@ npm test
 npm run build
 ```
 
-Variáveis `VITE_*` são resolvidas no build. Gere um artefato separado por ambiente e não altere arquivos compilados manualmente.
+Variáveis `VITE_*` são resolvidas no build. Gere um artefato separado por ambiente
+e não altere arquivos compilados manualmente. Promova o commit aprovado entre
+ambientes, não um `dist/` criado com variáveis de outro ambiente.
 
 Conteúdo esperado:
 
@@ -56,18 +64,20 @@ Exemplo de callback: `https://app.exemplo.com/auth/callback`.
 
 ## Preparar o Supabase
 
-1. revise a migração em `supabase/migrations/`;
-2. aplique-a primeiro em homologação;
-3. confira tabelas, índices, RLS, políticas e buckets;
-4. execute teste cruzado com dois usuários;
-5. habilite os provedores de autenticação necessários;
-6. configure Site URL e redirects exatos;
-7. defina backup, retenção e recuperação antes de dados reais.
+1. confirme que o Supabase alvo pertence ao ambiente correto;
+2. revise a migração em `supabase/migrations/`;
+3. aplique-a primeiro em desenvolvimento ou homologação;
+4. confira tabelas, índices, RLS, políticas e buckets;
+5. execute teste cruzado com dois usuários sintéticos;
+6. habilite os provedores de autenticação necessários;
+7. configure Site URL e redirects exatos daquele ambiente;
+8. defina backup, retenção e recuperação antes de dados reais.
 
 Consulte [../supabase/README.md](../supabase/README.md).
 
 ## Verificação pós-implantação
 
+- [ ] ambiente, proprietário, Supabase e Redirect URLs conferem com [environments.md](environments.md);
 - [ ] landing e referências abrem sem sessão;
 - [ ] cadastro, confirmação e login funcionam;
 - [ ] callback OAuth volta ao domínio correto;

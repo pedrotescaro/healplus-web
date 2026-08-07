@@ -37,6 +37,9 @@ O navegador é ambiente não confiável. Filtros no cliente melhoram a experiên
 - Erros de login são traduzidos para mensagens genéricas.
 
 URLs de OAuth devem ser limitadas aos domínios conhecidos de cada ambiente.
+Consulte [environments.md](environments.md) para a separação obrigatória de
+projetos Supabase, chaves públicas, OAuth apps e Redirect URLs entre
+desenvolvimento, homologação e produção.
 
 ## Autorização no banco
 
@@ -85,7 +88,9 @@ Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB no cliente e no bucke
 
 O projeto aplica princípios de necessidade, segurança e controle de acesso, mas ainda não implementa política completa de retenção, exportação do titular, eliminação de conta ou trilha de auditoria. Esses itens estão registrados em [project-status.md](project-status.md) e precisam de definição antes de operação institucional.
 
-Ambientes de desenvolvimento e demonstração devem usar apenas dados sintéticos.
+Ambientes de desenvolvimento, homologação, demonstração e preview devem usar
+apenas dados sintéticos. Dados reais autorizados pertencem somente à produção e
+não devem ser copiados para ambientes inferiores.
 
 ## Checklist antes de produção
 
@@ -95,6 +100,7 @@ Ambientes de desenvolvimento e demonstração devem usar apenas dados sintético
 - [ ] `wound-images` confirmado como privado;
 - [ ] chave `service_role` ausente do bundle e do host;
 - [ ] Redirect URLs restritas;
+- [ ] produção usa Supabase, chaves, OAuth app e domínio separados de desenvolvimento e homologação;
 - [ ] HTTPS obrigatório;
 - [ ] política de backup, retenção e recuperação definida;
 - [ ] processo de incidentes e responsável estabelecidos;

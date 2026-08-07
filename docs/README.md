@@ -7,6 +7,7 @@ Este diretório é a fonte canônica para arquitetura, operação e manutenção
 - [Arquitetura](architecture.md): contexto, módulos, rotas, dados e fluxos principais.
 - [Dicionário de dados](data-dictionary.md): tabelas, campos, contratos JSON, relacionamentos e classificação dos dados persistidos.
 - [Desenvolvimento local](development.md): requisitos, configuração, Supabase e comandos.
+- [Estratégia de ambientes](environments.md): finalidade, proprietários, dados, credenciais, redirects e promoção entre ambientes.
 - [Testes](testing.md): estratégia, matriz de validação, CI e checklist manual.
 - [Segurança e privacidade](security-and-privacy.md): dados sensíveis, fronteiras de confiança e controles.
 - [Implantação](deployment.md): ambientes, build, configuração do host e verificação.

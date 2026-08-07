@@ -20,7 +20,10 @@ copy .env.example .env
 npm run dev
 ```
 
-Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e aplique a migração descrita em [supabase/README.md](supabase/README.md). Nunca use uma chave `service_role` no frontend.
+Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com valores do ambiente
+correto, conforme [docs/environments.md](docs/environments.md), e aplique a
+migração descrita em [supabase/README.md](supabase/README.md). Nunca use uma chave
+`service_role` no frontend.
 
 ## Comandos
 
@@ -39,7 +42,7 @@ Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e aplique a migração d
 
 - [`src/`](src/README.md): aplicação React, funcionalidades, componentes, integrações e testes.
 - [`supabase/`](supabase/README.md): schema, políticas RLS, buckets e migrações versionadas.
-- [`docs/`](docs/README.md): arquitetura, desenvolvimento, testes, segurança, implantação e decisões técnicas.
+- [`docs/`](docs/README.md): arquitetura, ambientes, desenvolvimento, testes, segurança, implantação e decisões técnicas.
 - [`documentacao/`](documentacao/README.md): documentos formais da disciplina, modelos e diagramas.
 - [`scripts/`](scripts/README.md): utilitários reproduzíveis para gerar e conferir documentação.
 - [`.github/`](.github/GOVERNANCE.md): CI, templates de Issues e Pull Requests e governança do repositório.

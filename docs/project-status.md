@@ -24,6 +24,7 @@ Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
 - migração idempotente para reparar políticas RLS divergentes em ambientes implantados;
 - testes unitários, de componentes e smoke E2E;
 - CI com lint, testes e build;
+- estratégia de ambientes desenvolvimento, homologação e produção documentada;
 - documentação formal de engenharia de software.
 
 ## Verificado neste repositório
@@ -39,6 +40,7 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 ## Ações externas necessárias
 
 - aplicar a migração no projeto Supabase de cada ambiente;
+- registrar e manter os ambientes conforme [environments.md](environments.md);
 - habilitar provedores de autenticação e redirects;
 - executar teste RLS entre dois usuários no Supabase real;
 - escolher e configurar hospedagem estática;
@@ -56,7 +58,7 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 - sem política implementada de retenção e descarte;
 - relatórios preparados para visualização/impressão, sem geração de PDF no servidor;
 - E2E usa respostas Supabase sintéticas e não substitui teste de integração real;
-- sem configuração de implantação ou monitoramento versionada;
+- sem configuração de provedor de hospedagem ou monitoramento versionada;
 - fotos de perfil são públicas por decisão atual;
 - o bundle principal recebe aviso de tamanho superior a 500 kB após minificação.
 
@@ -66,7 +68,7 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 - existem lockfiles de pnpm históricos, enquanto npm e `package-lock.json` são canônicos;
 - falta um ambiente Supabase local versionado para testes de políticas;
 - falta automação de verificação de links Markdown;
-- falta estratégia de versionamento e release.
+- falta automação de versionamento, changelog e release.
 
 ## Próximos passos candidatos
 
