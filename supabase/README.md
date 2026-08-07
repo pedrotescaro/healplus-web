@@ -32,11 +32,17 @@ Com Supabase CLI configurado e vinculado ao projeto:
 supabase db push
 ```
 
-Ou abra o SQL Editor, revise e execute a migração inteira no ambiente correto. A chave pública do frontend não pode aplicar DDL.
+Ou abra o SQL Editor, revise e execute a migração inteira no ambiente correto. A
+estratégia de separação está em [../docs/environments.md](../docs/environments.md):
+desenvolvimento, homologação e produção não compartilham projeto Supabase,
+credenciais, buckets ou dados. A chave pública do frontend não pode aplicar DDL.
 
 ## Reparar erro 403 de RLS
 
-Quando o frontend receber `new row violates row-level security policy`, aplique todas as migrações pendentes no projeto correspondente a `VITE_SUPABASE_URL`. A migração de reparo recria somente as políticas versionadas, não altera registros clínicos e aceita identificadores `uuid` ou `text` de schemas anteriores:
+Quando o frontend receber `new row violates row-level security policy`, aplique
+todas as migrações pendentes no projeto correspondente a `VITE_SUPABASE_URL` do
+ambiente em uso. A migração de reparo recria somente as políticas versionadas, não
+altera registros clínicos e aceita identificadores `uuid` ou `text` de schemas anteriores:
 
 ```console
 supabase db push

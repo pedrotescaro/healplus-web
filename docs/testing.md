@@ -60,6 +60,7 @@ Os cenários críticos incluem login, stepper acessível, sessão ausente em dee
 | Sessão/autenticação | sessão ausente, expirada, troca rápida e acesso cruzado; |
 | Imagem/ROI | validação de arquivo, caminho privado, URL temporária e desenho manual; |
 | Migração/RLS | projeto de desenvolvimento com dois usuários e tentativa cruzada; |
+| Ambiente, deploy ou release | `docs:check`, `doctor` no ambiente alvo, smoke test, RLS sintético e checklist de [environments.md](environments.md); |
 | Dicionário ou contrato persistido | `npm run docs:data:check` e teste dos utilitários; |
 | Mudança visual | desktop, móvel, tema claro/escuro e movimento reduzido; |
 
@@ -75,6 +76,21 @@ Use somente dados sintéticos.
 6. Volte a A e confirme que os registros continuam íntegros.
 
 Repita após qualquer mudança em RLS, filtros de serviço ou relacionamentos.
+
+## Evidência por ambiente
+
+Ao promover entre desenvolvimento, homologação e produção, registre no Pull
+Request ou release:
+
+- ambiente validado e proprietário responsável;
+- commit ou tag promovido;
+- arquivo ou provedor de variáveis usado, sem valores;
+- redirects conferidos;
+- resultado do smoke test;
+- resultado do teste cruzado de RLS com usuários sintéticos.
+
+Siga a estratégia em [environments.md](environments.md). Nunca inclua dados reais,
+tokens, URLs assinadas ou prints com informação clínica.
 
 ## Checklist manual de interface
 

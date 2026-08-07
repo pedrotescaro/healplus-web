@@ -30,6 +30,11 @@ Em shells compatíveis com POSIX:
 cp .env.example .env
 ```
 
+Preencha esse arquivo somente com valores do ambiente de desenvolvimento. A
+separação entre desenvolvimento, homologação e produção está descrita em
+[environments.md](environments.md); não use URL, chave pública, OAuth app ou
+Redirect URL de produção no Vite local.
+
 Antes de iniciar o Vite, valide o ambiente local:
 
 ```console
@@ -56,11 +61,14 @@ Sem Supabase configurado, landing page e rotas públicas continuam disponíveis.
 
 ## Preparar o Supabase
 
-1. Crie um projeto de desenvolvimento.
+1. Crie ou selecione um projeto Supabase de desenvolvimento, separado de
+   homologação e produção.
 2. Aplique `supabase/migrations/202608030001_initial_schema.sql` pelo SQL Editor ou Supabase CLI.
 3. Ative e-mail/senha em Authentication.
 4. Opcionalmente configure Google OAuth.
-5. Adicione `http://localhost:5173/auth/callback` às URLs autorizadas.
+5. Adicione `http://localhost:<porta>/auth/callback` às URLs autorizadas. A
+   porta padrão do Vite é `5173`, mas o servidor pode usar outra porta quando a
+   padrão estiver ocupada.
 6. Confira tabelas, RLS, buckets e políticas conforme [../supabase/README.md](../supabase/README.md).
 
 Não reutilize um projeto com dados de produção para desenvolvimento.

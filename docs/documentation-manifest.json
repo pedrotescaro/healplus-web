@@ -32,35 +32,42 @@
     {
       "path": "docs/deployment.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-08-07",
       "reviewEveryDays": 90,
       "purpose": "Environment, release, rollback, and deployment verification procedures."
     },
     {
       "path": "docs/development.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-08-07",
       "reviewEveryDays": 180,
       "purpose": "Supported local development environment and troubleshooting."
     },
     {
+      "path": "docs/environments.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-07",
+      "reviewEveryDays": 90,
+      "purpose": "Development, staging, and production ownership, data, credential, redirect, and promotion strategy."
+    },
+    {
       "path": "docs/project-status.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-08-07",
       "reviewEveryDays": 30,
       "purpose": "Implemented capabilities, limitations, and external operational actions."
     },
     {
       "path": "docs/security-and-privacy.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-08-07",
       "reviewEveryDays": 90,
       "purpose": "Security boundaries, sensitive data controls, and privacy requirements."
     },
     {
       "path": "docs/testing.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-04",
+      "lastReviewed": "2026-08-07",
       "reviewEveryDays": 180,
       "purpose": "Automated and manual verification strategy."
     }
