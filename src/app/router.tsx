@@ -21,6 +21,7 @@ import { AboutPage } from '../features/settings/AboutPage';
 import { NotificationsPage } from '../features/settings/NotificationsPage';
 import { PrivacyPage } from '../features/settings/PrivacyPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { AssistantPage } from '../features/assistant/AssistantPage';
 import { App } from './App';
 import ReferenciasPage from './referencias/page';
 
@@ -48,6 +49,8 @@ export const router = createBrowserRouter([
               { path: '/agenda', element: <AgendaPage /> },
               { path: '/reports', element: <ReportsPage /> },
               { path: '/reports/compare', element: <CompareReportsPage /> },
+              { path: '/assistant', element: <AssistantPage /> },
+              { path: '/ai-assistant', element: <Navigate to="/assistant" replace /> },
               { path: '/profile', element: <ProfilePage /> },
               { path: '/profile/edit', element: <EditProfilePage /> },
               { path: '/settings', element: <SettingsPage /> },

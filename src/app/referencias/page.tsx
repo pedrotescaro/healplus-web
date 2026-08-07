@@ -61,7 +61,7 @@ export default function ReferenciasPage() {
     <main className="min-h-screen bg-slate-50 text-slate-950 transition-colors dark:bg-[#111111] dark:text-white">
       <header className="border-b border-slate-200 bg-white dark:border-white/10 dark:bg-[#111111]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-black text-slate-700 hover:text-cyan-700 dark:text-slate-300 dark:hover:text-heal-blue">
+          <Link to="/" className="inline-flex items-center gap-2 text-sm font-black text-slate-700 hover:text-heal-blue dark:text-slate-300 dark:hover:text-heal-blue">
             <ArrowLeft className="h-4 w-4" /> Voltar ao início
           </Link>
           <img
@@ -86,12 +86,12 @@ export default function ReferenciasPage() {
 
       <div className="mx-auto max-w-6xl space-y-20 px-5 py-16 md:px-8">
         <section>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-700 dark:text-heal-blue">Implementação atual</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-heal-blue dark:text-heal-blue">Implementação atual</p>
           <h2 className="mt-3 text-3xl font-black tracking-tight">Tecnologias do sistema</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {technology.map(item => (
               <article key={item.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-white/[0.035]">
-                <item.icon className="h-6 w-6 text-cyan-700 dark:text-heal-blue" />
+                <item.icon className="h-6 w-6 text-heal-blue dark:text-heal-blue" />
                 <h3 className="mt-5 text-lg font-black">{item.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">{item.description}</p>
               </article>
@@ -100,7 +100,7 @@ export default function ReferenciasPage() {
         </section>
 
         <section>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-700 dark:text-heal-blue">Documentação</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-heal-blue dark:text-heal-blue">Documentação</p>
           <h2 className="mt-3 text-3xl font-black tracking-tight">Fontes selecionadas</h2>
           <div className="mt-8 space-y-4">
             {references.map(reference => (
@@ -108,7 +108,7 @@ export default function ReferenciasPage() {
                 <h3 className="text-sm font-black text-cyan-800 dark:text-cyan-300">{reference.title}</h3>
                 <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">{reference.text}</p>
                 {reference.href ? (
-                  <a href={reference.href} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-black text-cyan-700 hover:underline dark:text-heal-blue">
+                  <a href={reference.href} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs font-black text-heal-blue hover:underline dark:text-heal-blue">
                     Consultar fonte <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 ) : null}

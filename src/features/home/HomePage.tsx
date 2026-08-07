@@ -240,7 +240,7 @@ export default function HomePage() {
             <Link to="/login" className={`hidden rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors lg:inline-flex ${theme === 'dark' ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-heal-blue'}`}>
               {t.signIn}
             </Link>
-            <Link to="/login" className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold shadow-blue transition-all hover:scale-[1.03] active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm ${theme === 'dark' ? 'bg-white text-slate-950 shadow-white/10 hover:bg-slate-100' : 'bg-heal-blue text-white hover:bg-heal-blueDark'}`} aria-label={t.primaryCta}>
+            <Link to="/login" className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold shadow-blue transition-all hover:scale-[1.03] active:scale-95 sm:px-5 sm:py-2.5 sm:text-sm ${theme === 'dark' ? 'bg-white text-slate-950 shadow-white/10 hover:bg-slate-100' : 'bg-heal-blue text-slate-950 hover:bg-heal-blueDark'}`} aria-label={t.primaryCta}>
               <span>{t.access}</span><ArrowUpRight size={15} strokeWidth={2.5} />
             </Link>
             <button type="button" onClick={() => setMobileMenuOpen(open => !open)} className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors lg:hidden ${theme === 'dark' ? 'border-white/10 bg-white/[0.04] text-white hover:border-heal-blue/50' : 'border-slate-200 bg-slate-100 text-slate-800 hover:border-slate-300'}`} aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={mobileMenuOpen}>
@@ -279,7 +279,7 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center px-5 py-32 text-center md:py-40">
             <div className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold shadow-md backdrop-blur-md ${theme === 'dark' ? 'border-white/10 bg-white/[0.06] text-slate-200' : 'border-slate-200/90 bg-white/90 text-slate-700 shadow-slate-200/60'}`}>
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${theme === 'dark' ? 'bg-white text-slate-950' : 'bg-heal-blue text-white'}`}>NEW</span>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${theme === 'dark' ? 'bg-white text-slate-950' : 'bg-heal-blue text-slate-950'}`}>NEW</span>
               <span className={theme === 'dark' ? 'text-slate-300' : 'font-medium text-slate-700'}>{t.heroBadge}</span>
             </div>
 
@@ -291,7 +291,7 @@ export default function HomePage() {
             <p className={`mt-6 max-w-2xl text-base font-normal leading-8 md:text-lg ${theme === 'dark' ? 'text-slate-300' : 'font-medium text-slate-600'}`}>{t.heroDescription}</p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link to="/login" className={`inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-base font-black shadow-blue transition-all duration-300 hover:scale-[1.02] active:scale-95 ${theme === 'dark' ? 'bg-white text-slate-950 shadow-white/10 hover:bg-slate-100' : 'bg-heal-blue text-white hover:bg-heal-blueDark'}`}>
+              <Link to="/login" className={`inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-base font-black shadow-blue transition-all duration-300 hover:scale-[1.02] active:scale-95 ${theme === 'dark' ? 'bg-white text-slate-950 shadow-white/10 hover:bg-slate-100' : 'bg-heal-blue text-slate-950 hover:bg-heal-blueDark'}`}>
                 {t.primaryCta}<ArrowRight size={20} strokeWidth={3} />
               </Link>
               <a href="#plataforma" onClick={event => handleScroll(event, 'plataforma')} className={`inline-flex items-center justify-center gap-2.5 rounded-full border px-8 py-3.5 text-base font-black backdrop-blur-md transition-all duration-300 active:scale-95 ${theme === 'dark' ? 'border-white/15 bg-white/[0.06] text-white hover:bg-white/10' : 'border-slate-300 bg-white/90 text-slate-800 shadow-sm hover:bg-slate-100'}`}>
@@ -330,7 +330,7 @@ export default function HomePage() {
                 return (
                   <article key={item.title} className="magic-hover-card group rounded-[1.75rem] border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.035]">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-heal-blue/12 text-heal-blue transition-colors group-hover:bg-heal-blue group-hover:text-white dark:text-heal-blue">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-heal-blue/12 text-heal-blue transition-colors group-hover:bg-heal-blue group-hover:text-slate-950 dark:text-heal-blue">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="text-xs font-extrabold tracking-[0.18em] text-slate-400">0{index + 1}</span>

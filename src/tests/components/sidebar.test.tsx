@@ -62,7 +62,8 @@ describe('Sidebar', () => {
     const maisButton = screen.getByRole('button', { name: /Mais/i });
     await userEvent.click(maisButton);
 
-    expect(screen.getByText(/Comparar evolu[cç][aã]o/i)).toBeInTheDocument();
+    expect(screen.getByText('Assistente Heal+')).toBeInTheDocument();
+    expect(screen.getByText(/Comparar relat[oó]rios/i)).toBeInTheDocument();
     expect(screen.getByText(/Configura[cç][oõ]es/i)).toBeInTheDocument();
   });
 
@@ -73,33 +74,45 @@ describe('Sidebar', () => {
       </MemoryRouter>
     );
 
-    const reportsLink = screen.getByRole('link', { name: /Relat[oó]rios/i });
+    const reportsLink = screen.getAllByRole('link', { name: /Relat[oó]rios/i })[0];
     expect(reportsLink.className).toContain('font-black');
 
-    // Abre o dropdown "Mais" para verificar "Comparar evolução"
+    // Abre o dropdown "Mais" para verificar "Comparar relatórios"
     const maisButton = screen.getByRole('button', { name: /Mais/i });
     await userEvent.click(maisButton);
 
-    const compareLink = screen.getByRole('link', { name: /Comparar evolu[cç][aã]o/i });
-    expect(compareLink.className).not.toContain('font-bold');
+    const compareLink = screen.getByRole('menuitem', { name: /Comparar relat[oó]rios/i });
+    expect(compareLink.className).not.toContain('text-heal-blue');
   });
 
-  it('ativa apenas Comparar evolução na rota /reports/compare', async () => {
+  it('ativa apenas Comparar relatórios na rota /reports/compare', async () => {
     render(
       <MemoryRouter initialEntries={['/reports/compare']}>
         <Sidebar isOpen={false} setIsOpen={() => undefined} />
       </MemoryRouter>
     );
 
-    const reportsLink = screen.getByRole('link', { name: /Relat[oó]rios/i });
+    const reportsLink = screen.getAllByRole('link', { name: /Relat[oó]rios/i })[0];
     expect(reportsLink.className).not.toContain('font-black');
 
-    // Abre o dropdown "Mais" para verificar "Comparar evolução"
+    // Abre o dropdown "Mais" para verificar "Comparar relatórios"
     const maisButton = screen.getByRole('button', { name: /Mais/i });
     await userEvent.click(maisButton);
 
-    const compareLink = screen.getByRole('link', { name: /Comparar evolu[cç][aã]o/i });
-    expect(compareLink.className).toContain('font-bold');
+    const compareLink = screen.getByRole('menuitem', { name: /Comparar relat[oó]rios/i });
+    expect(compareLink.className).toContain('text-heal-blue');
+  });
+
+  it('mostra o Assistente Heal+ direto no menu mobile', () => {
+    render(
+      <MemoryRouter initialEntries={['/assistant']}>
+        <Sidebar isOpen setIsOpen={() => undefined} />
+      </MemoryRouter>
+    );
+
+    const assistantLinks = screen.getAllByRole('link', { name: 'Assistente Heal+' });
+    expect(assistantLinks.length).toBeGreaterThan(0);
+    expect(assistantLinks.at(-1)?.className).toContain('font-black');
   });
 
   it('mantém a área atual e mostra ação segura quando o logout local falha', async () => {
@@ -117,10 +130,10 @@ describe('Sidebar', () => {
     );
 
     await user.click(screen.getByRole('button', { name: /Alice Liddell/i }));
-    expect(
-      screen.getByText('Encerra sessões em todos os dispositivos')
-    ).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Sair da Conta/i }));
+    expect(screen.getByText('Meu Perfil')).toBeInTheDocument();
+    expect(screen.getByText('Configurações')).toBeInTheDocument();
+    expect(screen.queryByText('Encerra sessões em todos os dispositivos')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Sair da conta/i }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Não foi possível encerrar a sessão neste dispositivo. Tente novamente.'

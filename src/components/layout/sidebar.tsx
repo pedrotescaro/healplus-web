@@ -3,12 +3,13 @@ import {
   Building2,
   CalendarDays,
   ClipboardList,
+  Columns2,
   FileBarChart,
-  GitCompareArrows,
   LayoutDashboard,
   LogOut,
   MoreHorizontal,
   Settings,
+  Sparkles,
   User as UserIcon,
   Users,
   X
@@ -16,7 +17,6 @@ import {
 import type { ComponentType } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useAuth } from '../../app/providers/AuthProvider';
-import { useTheme } from '../../app/providers/ThemeProvider';
 import { LogoutError, logout } from '../../features/auth/authService';
 import { UserAvatar } from '../profile/UserAvatar';
 
@@ -30,7 +30,7 @@ type RouteMatch = 'exact' | 'prefix';
 interface NavItemConfig {
   to: string;
   label: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>;
   match?: RouteMatch;
 }
 
@@ -49,7 +49,8 @@ const navItems: NavItemConfig[] = [
 
 /* Items inside the "Mais" dropdown */
 const moreMenuItems: NavItemConfig[] = [
-  { to: '/reports/compare', label: 'Comparar evolução', icon: GitCompareArrows, match: 'exact' },
+  { to: '/assistant', label: 'Assistente Heal+', icon: Sparkles, match: 'exact' },
+  { to: '/reports/compare', label: 'Comparar relatórios', icon: Columns2, match: 'exact' },
   { to: '/settings', label: 'Configurações', icon: Settings, match: 'exact' }
 ];
 
@@ -153,38 +154,33 @@ function UserProfileWidget({ onSignOut }: { onSignOut: () => void }) {
             className="fixed inset-0 z-40 cursor-default"
             onClick={() => setDropdownOpen(false)}
           />
-          <div className="absolute bottom-full left-0 right-0 mb-2 rounded-xl border border-heal-line dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl shadow-lg z-50 py-1.5 overflow-hidden animate-slide-up">
+          <div className="absolute bottom-full left-0 z-50 mb-3 w-[min(288px,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-2.5 shadow-[0_18px_44px_rgba(15,23,42,0.18)] animate-slide-up dark:border-[#2f3336] dark:bg-[#16181c] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]">
             <Link
               to="/profile"
-              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-heal-ink dark:text-white hover:bg-heal-surfaceHover dark:hover:bg-zinc-800 transition-colors"
+              className="flex items-center gap-3.5 rounded-2xl px-4.5 py-3.5 text-[13.5px] font-extrabold text-slate-800 transition-colors hover:bg-slate-100 dark:text-[#e7e9ea] dark:hover:bg-white/[0.06]"
               onClick={() => setDropdownOpen(false)}
             >
-              <UserIcon className="w-4 h-4 text-heal-muted dark:text-zinc-400" />
+              <UserIcon className="h-[21.5px] w-[21.5px] shrink-0" strokeWidth={2.1} />
               Meu Perfil
             </Link>
             <Link
               to="/settings"
-              className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-heal-ink dark:text-white hover:bg-heal-surfaceHover dark:hover:bg-zinc-800 transition-colors"
+              className="flex items-center gap-3.5 rounded-2xl px-4.5 py-3.5 text-[13.5px] font-extrabold text-slate-800 transition-colors hover:bg-slate-100 dark:text-[#e7e9ea] dark:hover:bg-white/[0.06]"
               onClick={() => setDropdownOpen(false)}
             >
-              <Settings className="w-4 h-4 text-heal-muted dark:text-zinc-400" />
+              <Settings className="h-[21.5px] w-[21.5px] shrink-0" strokeWidth={2.1} />
               Configurações
             </Link>
-            <hr className="border-heal-line dark:border-zinc-800 my-1" />
             <button
+              type="button"
               onClick={() => {
                 setDropdownOpen(false);
                 onSignOut();
               }}
-              className="flex w-full items-center gap-2.5 px-4 py-2.5 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
+              className="flex w-full items-center gap-3.5 rounded-2xl px-4.5 py-3.5 text-left text-[13.5px] font-extrabold text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-[#ff4545] dark:hover:bg-red-500/10 cursor-pointer"
             >
-              <LogOut className="w-4 h-4 shrink-0 text-red-500" />
-              <span className="flex flex-col items-start">
-                <span>Sair da Conta</span>
-                <span className="text-[10px] font-medium text-red-400">
-                  Encerra sessões em todos os dispositivos
-                </span>
-              </span>
+              <LogOut className="h-[21.5px] w-[21.5px] shrink-0" strokeWidth={2.1} />
+              <span>Sair da Conta</span>
             </button>
           </div>
         </>
@@ -200,38 +196,55 @@ function UserProfileWidget({ onSignOut }: { onSignOut: () => void }) {
 function MoreDropdown({ onNavigate }: { onNavigate?: () => void }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const active = moreMenuItems.some(item => isRouteActive(pathname, item));
 
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className={`group flex items-center gap-3.5 py-2.5 px-3.5 rounded-xl text-sm font-semibold transition-all duration-200 border w-full cursor-pointer text-heal-muted border-transparent hover:bg-heal-surfaceHover dark:hover:bg-zinc-900 hover:text-heal-ink dark:hover:text-white dark:text-zinc-400`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={`group flex items-center gap-3.5 py-2.5 px-3.5 rounded-xl text-sm font-semibold transition-all duration-200 border w-full cursor-pointer ${
+          active
+            ? 'text-heal-ink dark:text-white font-black border-transparent'
+            : 'text-heal-muted border-transparent hover:bg-heal-surfaceHover dark:hover:bg-zinc-900 hover:text-heal-ink dark:hover:text-white dark:text-zinc-400'
+        }`}
       >
         <div className="relative flex items-center justify-center w-5 h-5">
-          <MoreHorizontal className="w-5 h-5 text-heal-muted dark:text-zinc-400 transition-transform group-hover:scale-105 duration-200" />
+          <MoreHorizontal className={`w-5 h-5 transition-transform group-hover:scale-105 duration-200 ${active ? 'text-heal-blue dark:text-heal-blue' : 'text-heal-muted dark:text-zinc-400'}`} />
         </div>
         <span>Mais</span>
       </button>
 
       {open && (
         <>
-          <div className="fixed inset-0 z-40 cursor-default" onClick={() => setOpen(false)} />
-          <div className="absolute bottom-full left-0 w-56 mb-2 rounded-xl border border-heal-line dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl shadow-lg z-50 py-1.5 overflow-hidden animate-slide-up">
+          <button
+            type="button"
+            className="fixed inset-0 z-40 cursor-default"
+            aria-label="Fechar menu Mais"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            role="menu"
+            className="absolute left-0 top-full z-50 mt-3 w-[min(288px,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white p-2.5 shadow-[0_18px_44px_rgba(15,23,42,0.18)] animate-slide-down dark:border-[#2f3336] dark:bg-[#16181c] dark:shadow-[0_18px_44px_rgba(0,0,0,0.45)]"
+          >
             {moreMenuItems.map(item => {
               const Icon = item.icon;
-              const active = isRouteActive(pathname, item);
+              const itemActive = isRouteActive(pathname, item);
               return (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? 'text-heal-ink dark:text-white font-bold'
-                      : 'text-heal-ink dark:text-white hover:bg-heal-surfaceHover dark:hover:bg-zinc-800'
+                  role="menuitem"
+                  className={`flex items-center gap-3.5 rounded-2xl px-4.5 py-3.5 text-[13.5px] font-extrabold transition-colors ${
+                    itemActive
+                      ? 'bg-heal-softBlue/55 text-heal-blue dark:bg-white/[0.06] dark:text-heal-blue'
+                      : 'text-slate-800 hover:bg-slate-100 dark:text-[#e7e9ea] dark:hover:bg-white/[0.06]'
                   }`}
                   onClick={() => { setOpen(false); onNavigate?.(); }}
                 >
-                  <Icon className="w-4 h-4 text-heal-muted dark:text-zinc-400" />
+                  <Icon className="h-[21.5px] w-[21.5px] shrink-0" strokeWidth={2.1} />
                   {item.label}
                 </Link>
               );
@@ -243,9 +256,8 @@ function MoreDropdown({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarContent({ onNavigate, variant = 'desktop' }: { onNavigate?: () => void; variant?: 'desktop' | 'mobile' }) {
   const { profile } = useAuth();
-  const { theme } = useTheme();
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
   const handleSignOut = async () => {
@@ -283,7 +295,15 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           {navItems.map(item => (
             <NavLink key={item.to} item={item} onClick={onNavigate} />
           ))}
-          <MoreDropdown onNavigate={onNavigate} />
+          {variant === 'mobile' ? (
+            <div className="mt-1 border-t border-heal-line/70 pt-1 dark:border-zinc-800/70">
+              {moreMenuItems.map(item => (
+                <NavLink key={item.to} item={item} onClick={onNavigate} />
+              ))}
+            </div>
+          ) : (
+            <MoreDropdown onNavigate={onNavigate} />
+          )}
         </nav>
       </div>
 
@@ -317,7 +337,10 @@ function MobileBottomNav() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-heal-line dark:border-zinc-800 px-6 py-2.5 flex items-center justify-around lg:hidden">
+    <nav
+      aria-label="Navegação principal"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-heal-line dark:border-zinc-800 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 flex items-center justify-around lg:hidden"
+    >
       {mobileNavItems.map(item => {
         const Icon = item.icon;
         const active = isRouteActive(pathname, item);
@@ -326,6 +349,8 @@ function MobileBottomNav() {
           <Link
             key={item.to}
             to={item.to}
+            aria-label={item.label}
+            aria-current={active ? 'page' : undefined}
             className={`flex flex-col items-center justify-center p-1.5 transition-colors duration-150 ${
               active
                 ? 'text-heal-blue font-black'
@@ -372,7 +397,7 @@ export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             >
               <X className="h-5 w-5" />
             </button>
-            <SidebarContent onNavigate={() => setIsOpen(false)} />
+            <SidebarContent onNavigate={() => setIsOpen(false)} variant="mobile" />
           </aside>
         </div>
       ) : null}

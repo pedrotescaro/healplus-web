@@ -39,7 +39,7 @@ export function AuthLayout({ children, title, subtitle, eyebrow = 'Portal clíni
 
       <div className="relative mx-auto flex min-h-[calc(100vh-2rem)] w-full max-w-6xl flex-col sm:min-h-[calc(100vh-3rem)]">
         <header className="flex items-center justify-between pb-5">
-          <Link to="/" className="group inline-flex items-center gap-2 rounded-full px-2 py-2 text-sm font-bold text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-300 dark:hover:text-heal-blue">
+          <Link to="/" className="group inline-flex items-center gap-2 rounded-full px-2 py-2 text-sm font-bold text-slate-600 transition-colors hover:text-heal-blue dark:text-slate-300 dark:hover:text-heal-blue">
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
             Voltar para o início
           </Link>

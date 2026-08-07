@@ -22,6 +22,7 @@ function routeBreadcrumbs(pathname: string): BreadcrumbItem[] {
   if (pathname === '/reports/compare') {
     return [{ label: 'Relatórios', to: '/reports' }, { label: 'Comparar evolução' }];
   }
+  if (pathname === '/assistant' || pathname === '/ai-assistant') return [{ label: 'Assistente Heal+' }];
   if (pathname === '/profile') return [{ label: 'Perfil' }];
   if (pathname === '/profile/edit') {
     return [{ label: 'Perfil', to: '/profile' }, { label: 'Editar' }];
