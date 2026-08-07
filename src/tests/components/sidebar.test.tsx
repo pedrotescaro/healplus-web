@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -113,6 +113,27 @@ describe('Sidebar', () => {
     const assistantLinks = screen.getAllByRole('link', { name: 'Assistente Heal+' });
     expect(assistantLinks.length).toBeGreaterThan(0);
     expect(assistantLinks.at(-1)?.className).toContain('font-black');
+  });
+
+  it('mantém no drawer mobile apenas os itens fora da navegação inferior', () => {
+    render(
+      <MemoryRouter initialEntries={['/profile']}>
+        <Sidebar isOpen setIsOpen={() => undefined} />
+      </MemoryRouter>
+    );
+
+    const mobileMenu = screen.getByLabelText('Menu móvel');
+
+    expect(within(mobileMenu).getByText('Perfil')).toBeInTheDocument();
+    expect(within(mobileMenu).getByText('Assistente Heal+')).toBeInTheDocument();
+    expect(within(mobileMenu).getByText(/Comparar relat[oó]rios/i)).toBeInTheDocument();
+    expect(within(mobileMenu).getByText(/Configura[cç][oõ]es/i)).toBeInTheDocument();
+
+    expect(within(mobileMenu).queryByText('Dashboard')).not.toBeInTheDocument();
+    expect(within(mobileMenu).queryByText('Pacientes')).not.toBeInTheDocument();
+    expect(within(mobileMenu).queryByText(/Avalia[cç][oõ]es/i)).not.toBeInTheDocument();
+    expect(within(mobileMenu).queryByText('Agenda')).not.toBeInTheDocument();
+    expect(within(mobileMenu).queryByText(/^Relat[oó]rios$/i)).not.toBeInTheDocument();
   });
 
   it('mantém a área atual e mostra ação segura quando o logout local falha', async () => {
