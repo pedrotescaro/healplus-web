@@ -87,7 +87,7 @@ export function Loader({
     >
       <motion.div
         animate={reduceMotion ? undefined : { scale: [1, 1.02, 1] }}
-        className={cn('relative text-black dark:text-white', config.container)}
+        className={cn('relative text-heal-blue dark:text-white', config.container)}
         transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY, ease: [0.4, 0, 0.6, 1] }}
       >
         {rings.map((ring, index) => (
@@ -117,7 +117,7 @@ export function Loader({
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         transition={{ delay: 0.4, duration: 1, ease: [0.4, 0, 0.2, 1] }}
       >
-        <h1 className={cn(config.title, 'tracking-[-0.02em] text-black/90 antialiased dark:text-white/90')}>
+        <h1 className={cn(config.title, 'tracking-[-0.02em] text-heal-blue antialiased dark:text-white/90')}>
           <motion.span
             animate={reduceMotion ? undefined : { opacity: [0.9, 0.7, 0.9] }}
             transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: [0.4, 0, 0.6, 1] }}
@@ -125,7 +125,7 @@ export function Loader({
             {title}
           </motion.span>
         </h1>
-        <p className={cn(config.subtitle, 'tracking-[-0.01em] text-black/60 antialiased dark:text-white/60')}>
+        <p className={cn(config.subtitle, 'tracking-[-0.01em] text-slate-600 antialiased dark:text-white/60')}>
           {subtitle}
         </p>
       </motion.div>

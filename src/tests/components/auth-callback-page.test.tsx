@@ -27,5 +27,6 @@ describe('callback de autenticação', () => {
     expect(screen.queryByText(/contexto clínico para uma evolução/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /voltar para o início/i })).not.toBeInTheDocument();
     expect(container.firstElementChild).toHaveClass('min-h-screen');
+    expect(container.firstElementChild).toHaveClass('bg-heal-softBlue');
   });
 });
