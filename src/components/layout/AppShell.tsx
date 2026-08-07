@@ -49,13 +49,14 @@ export function AppShell() {
       >
         <div className={`lg:hidden shrink-0 ${isSidebarCollapsed ? 'hidden' : ''}`}>
           <Topbar onMenuClick={() => setIsSidebarOpen(true)} />
+          <div className="h-[max(64px,calc(env(safe-area-inset-top)+64px))] shrink-0" aria-hidden="true" />
         </div>
 
         <p aria-live="polite" className="sr-only">
           Página atual: {currentClinicalRouteLabel(pathname)}
         </p>
         <main
-          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-x-hidden overflow-y-auto pb-20 outline-none lg:pb-0"
+          className="flex-1 flex flex-col min-w-0 min-h-0 overflow-x-hidden overflow-y-auto pb-[calc(5.5rem+env(safe-area-inset-bottom))] outline-none lg:pb-0"
           ref={mainRef}
           tabIndex={-1}
         >

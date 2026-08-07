@@ -338,7 +338,7 @@ function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-t border-heal-line dark:border-zinc-800 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 flex items-center justify-around lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex min-h-[72px] items-center justify-around border-t border-heal-line bg-white/95 px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-12px_30px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95 dark:shadow-[0_-12px_30px_rgba(0,0,0,0.28)]"
     >
       {mobileNavItems.map(item => {
         const Icon = item.icon;
