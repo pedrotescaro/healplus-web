@@ -17,12 +17,13 @@ import { todayISO } from '../../lib/date';
 import { formatBytes } from '../../lib/format';
 import type { ImageDraft, Patient, Roi } from '../../lib/types';
 import { validateImageFile } from '../../lib/validators';
+import type { EvaluationUploadProgress, EvaluationWriteOptions } from './evaluationService';
 import { evaluationSchema, type EvaluationFormValues } from './evaluationSchema';
 
 interface EvaluationFormProps {
   patients: Patient[];
   defaultPatientId?: string;
-  onSubmit: (values: EvaluationFormValues, images: ImageDraft[]) => Promise<void>;
+  onSubmit: (values: EvaluationFormValues, images: ImageDraft[], options?: EvaluationWriteOptions) => Promise<void>;
 }
 
 const steps = ['Paciente', 'Clínica', 'Imagem e ROI', 'Revisão'];
@@ -61,6 +62,7 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
   const [reviewError, setReviewError] = useState('');
   const [stepErrorAnnouncement, setStepErrorAnnouncement] = useState('');
   const [submitSucceeded, setSubmitSucceeded] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<EvaluationUploadProgress | null>(null);
   const [editingImageId, setEditingImageId] = useState<string | null>(null);
   const [timersDraft, setTimersDraft] = useState<TimersDraft>(defaultTimersDraft);
 
@@ -71,6 +73,7 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
   const reviewConfirmationRef = useRef<HTMLInputElement>(null);
   const submitErrorRef = useRef<HTMLDivElement>(null);
   const submitLockRef = useRef(false);
+  const uploadControllerRef = useRef<AbortController | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
 
   const getCoordinates = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -165,6 +168,8 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
       setStepErrorAnnouncement('');
     }
   }, [step]);
+
+  useEffect(() => () => uploadControllerRef.current?.abort(), []);
 
   useEffect(() => {
     if (step === 3 && canvasRef.current) {
@@ -355,14 +360,26 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
       return;
     }
     submitLockRef.current = true;
+    const uploadController = new AbortController();
+    uploadControllerRef.current = uploadController;
+    setUploadProgress(null);
     setSubmitError('');
     try {
-      await onSubmit(values, images);
+      await onSubmit(values, images, {
+        signal: uploadController.signal,
+        onUploadProgress: setUploadProgress
+      });
       setSubmitSucceeded(true);
-    } catch {
-      setSubmitError('Não foi possível salvar a avaliação. Os dados continuam nesta tela; verifique a conexão e tente novamente.');
+    } catch (error) {
+      setSubmitError(
+        error instanceof DOMException && error.name === 'AbortError'
+          ? 'Envio cancelado. A avaliação não foi salva e os dados continuam nesta tela.'
+          : 'Não foi possível salvar a avaliação. Os dados continuam nesta tela; verifique a conexão e tente novamente.'
+      );
       requestAnimationFrame(() => submitErrorRef.current?.focus());
     } finally {
+      uploadControllerRef.current = null;
+      setUploadProgress(null);
       submitLockRef.current = false;
     }
   };
@@ -436,11 +453,11 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
           >
             <Camera className="mx-auto h-9 w-9 text-heal-blue" />
             <p className="mt-3 text-sm font-black text-heal-ink dark:text-white">Arraste imagens da ferida ou envie pelo botão</p>
-            <p className="mt-1 text-xs text-heal-muted dark:text-zinc-400">Somente imagens, limite configurável em VITE_MAX_IMAGE_UPLOAD_MB.</p>
+            <p className="mt-1 text-xs text-heal-muted dark:text-zinc-400">JPEG, PNG ou WebP. As imagens são reduzidas e têm metadados removidos antes do envio.</p>
             <label className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-heal-blue px-4 py-2 text-sm font-bold text-slate-950 hover:bg-heal-blueDark">
               <Upload className="h-4 w-4" />
               Enviar imagem
-              <input type="file" accept="image/*" multiple className="hidden" onChange={event => addFiles(event.target.files)} />
+              <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={event => addFiles(event.target.files)} />
             </label>
           </div>
 
@@ -491,6 +508,33 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
             <PenLine className="mr-2 inline h-4 w-4 text-heal-blue" />
             As imagens serão enviadas ao Supabase Storage e as ROIs normalizadas ficarão salvas na avaliação.
           </div>
+
+          {isSubmitting && uploadProgress ? (
+            <div className="mt-5 rounded-2xl border border-heal-line p-4 dark:border-zinc-800" aria-live="polite">
+              <div className="flex items-center justify-between gap-3 text-sm font-bold text-heal-ink dark:text-white">
+                <span>
+                  {uploadProgress.phase === 'preparing' ? 'Preparando imagem segura' : 'Enviando imagens'}
+                </span>
+                <span>{uploadProgress.percent}%</span>
+              </div>
+              <div
+                aria-label="Progresso do envio das imagens"
+                aria-valuemax={100}
+                aria-valuemin={0}
+                aria-valuenow={uploadProgress.percent}
+                className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800"
+                role="progressbar"
+              >
+                <div
+                  className="h-full rounded-full bg-heal-blue motion-safe:transition-[width]"
+                  style={{ width: `${uploadProgress.percent}%` }}
+                />
+              </div>
+              <p className="mt-2 truncate text-xs text-heal-muted dark:text-zinc-400">
+                {uploadProgress.completedFiles} de {uploadProgress.totalFiles} concluída(s) — {uploadProgress.currentFileName}
+              </p>
+            </div>
+          ) : null}
 
           <div className="mt-5 rounded-2xl border border-heal-line p-4 dark:border-zinc-800">
             <label className="flex items-start gap-3" htmlFor="professional-review-confirmation">
@@ -562,9 +606,16 @@ export function EvaluationForm({ patients, defaultPatientId, onSubmit }: Evaluat
             Continuar
           </Button>
         ) : (
-          <Button type="submit" isLoading={isSubmitting} disabled={submitSucceeded}>
-            {submitSucceeded ? 'Avaliação salva' : 'Salvar avaliação'}
-          </Button>
+          <div className="flex gap-3">
+            {isSubmitting ? (
+              <Button type="button" variant="secondary" onClick={() => uploadControllerRef.current?.abort()}>
+                Cancelar envio
+              </Button>
+            ) : null}
+            <Button type="submit" isLoading={isSubmitting} disabled={submitSucceeded}>
+              {submitSucceeded ? 'Avaliação salva' : 'Salvar avaliação'}
+            </Button>
+          </div>
         )}
       </div>
 

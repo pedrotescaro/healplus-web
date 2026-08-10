@@ -98,7 +98,8 @@ tokens, URLs assinadas ou prints com informação clínica.
 - navegação por teclado e foco após troca de rota;
 - erros associados aos campos;
 - avaliação completa por todas as etapas;
-- upload válido, arquivo inválido e falha remota;
+- upload válido, arquivo inválido, progresso, cancelamento e falha remota;
+- preparo de JPEG, PNG e WebP sintéticos; confira dimensão máxima, novo nome, formato de saída e ausência de EXIF/GPS;
 - ROI com mouse e touch quando disponível;
 - arquivar e reativar paciente;
 - criar, editar status e excluir compromisso;

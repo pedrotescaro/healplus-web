@@ -32,7 +32,7 @@ import { Modal } from '../../components/ui/Modal';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { formatDate } from '../../lib/date';
 import type { Evaluation, ImageDraft, Patient } from '../../lib/types';
-import { listEvaluations, updateEvaluation } from '../evaluations/evaluationService';
+import { listEvaluations, updateEvaluation, type EvaluationWriteOptions } from '../evaluations/evaluationService';
 import type { EvaluationFormValues } from '../evaluations/evaluationSchema';
 import { ClinicalEvaluationEditModal } from './ClinicalEvaluationEditModal';
 import { getPatient, updatePatient } from './patientService';
@@ -121,7 +121,7 @@ export function PatientDetailsPage() {
     setClinicalEditError('');
   };
 
-  const saveClinicalEdit = async (values: EvaluationFormValues, images: ImageDraft[]) => {
+  const saveClinicalEdit = async (values: EvaluationFormValues, images: ImageDraft[], options?: EvaluationWriteOptions) => {
     if (!user || !editingEvaluation) return;
     setSavingClinicalEdit(true);
     setClinicalEditError('');
@@ -131,13 +131,17 @@ export function PatientDetailsPage() {
       await updateEvaluation(user.uid, values, editingEvaluation.id, images, {
         updatedBy: user.uid,
         previousData: clinicalAuditSnapshot(editingEvaluation)
-      });
+      }, options);
       const nextEvaluations = await listEvaluations(user.uid, patientId);
       setEvaluations(nextEvaluations);
       setEditingEvaluation(null);
       setClinicalEditNotice('Registro clínico atualizado com sucesso.');
     } catch (error) {
-      setClinicalEditError(error instanceof Error ? error.message : 'Não foi possível atualizar o registro clínico.');
+      setClinicalEditError(
+        error instanceof DOMException && error.name === 'AbortError'
+          ? 'Envio cancelado. O registro clínico não foi alterado.'
+          : error instanceof Error ? error.message : 'Não foi possível atualizar o registro clínico.'
+      );
     } finally {
       setSavingClinicalEdit(false);
     }

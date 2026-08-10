@@ -7,7 +7,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import type { Patient } from '../../lib/types';
 import { subscribePatients } from '../patients/patientService';
 import { EvaluationForm } from './EvaluationForm';
-import { createEvaluation } from './evaluationService';
+import { createEvaluation, type EvaluationWriteOptions } from './evaluationService';
 import type { EvaluationFormValues } from './evaluationSchema';
 import type { ImageDraft } from '../../lib/types';
 
@@ -26,9 +26,9 @@ export function EvaluationPage() {
     });
   }, [user]);
 
-  const handleSubmit = async (values: EvaluationFormValues, images: ImageDraft[]) => {
+  const handleSubmit = async (values: EvaluationFormValues, images: ImageDraft[], options?: EvaluationWriteOptions) => {
     if (!user) return;
-    const result = await createEvaluation(user.uid, values, images);
+    const result = await createEvaluation(user.uid, values, images, options);
     navigate(`/patients/${values.patientId}`, {
       state: result.imageUploadError
         ? {

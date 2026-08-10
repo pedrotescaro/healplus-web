@@ -92,4 +92,48 @@ describe('EvaluationForm', () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(await screen.findByRole('button', { name: /avaliação salva/i })).toBeDisabled();
   });
+
+  it('anuncia o progresso e permite cancelar o envio sem perder o formulário', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((_values, _images, options) => new Promise<void>((_resolve, reject) => {
+      options?.onUploadProgress?.({
+        phase: 'uploading',
+        percent: 45,
+        completedFiles: 0,
+        totalFiles: 1,
+        currentFileName: 'synthetic.webp'
+      });
+      options?.signal?.addEventListener('abort', () => reject(new DOMException('Envio cancelado.', 'AbortError')));
+    }));
+    render(
+      <EvaluationForm
+        patients={[{ id: 'p1', name: 'Paciente Sintético', phone: '', email: '', birthDate: '1985-05-12', notes: '', archived: false }]}
+        onSubmit={onSubmit}
+      />
+    );
+
+    await user.selectOptions(screen.getByLabelText(/paciente/i), 'p1');
+    await user.click(screen.getByRole('button', { name: /continuar/i }));
+    for (const label of [
+      /localização$/i,
+      /etiologia$/i,
+      /quantidade$/i,
+      /^tipo$/i,
+      /características das bordas/i,
+      /umidade da pele perilesional/i,
+    ]) {
+      const select = screen.getByLabelText(label) as HTMLSelectElement;
+      await user.selectOptions(select, select.options[1]);
+    }
+    await user.click(screen.getByRole('button', { name: /continuar/i }));
+    await user.click(screen.getByRole('button', { name: /continuar/i }));
+    await user.click(screen.getByRole('checkbox', { name: /confirmo que revisei/i }));
+    await user.click(screen.getByRole('button', { name: /salvar avaliação/i }));
+
+    expect(await screen.findByRole('progressbar', { name: /progresso do envio/i })).toHaveAttribute('aria-valuenow', '45');
+    await user.click(screen.getByRole('button', { name: /cancelar envio/i }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(/envio cancelado.*não foi salva/i);
+    expect(screen.getByRole('checkbox', { name: /confirmo que revisei/i })).toBeChecked();
+  });
 });

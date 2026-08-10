@@ -129,6 +129,10 @@ describe('PatientDetailsPage', () => {
         expect.objectContaining({
           updatedBy: 'alice',
           previousData: expect.objectContaining({ id: 'eval-1', woundLocation: 'Perna Direita' })
+        }),
+        expect.objectContaining({
+          signal: expect.any(AbortSignal),
+          onUploadProgress: expect.any(Function)
         })
       );
     });
