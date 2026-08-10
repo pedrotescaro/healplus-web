@@ -1,4 +1,7 @@
 import { supabase } from '../../lib/supabase';
+import { prepareClinicalImage } from '../../lib/clinicalImagePreparation';
+import { uploadClinicalImage } from '../../lib/clinicalImageUpload';
+import { getFileExtension } from '../../lib/storagePaths';
 import { generateUUID } from '../../lib/uuid';
 import type { Evaluation, ImageDraft, WoundImage } from '../../lib/types';
 import { validateImageFile } from '../../lib/validators';
@@ -9,6 +12,19 @@ export interface EvaluationWriteResult {
   uploadedImageCount: number;
   requestedImageCount: number;
   imageUploadError?: string;
+}
+
+export interface EvaluationUploadProgress {
+  phase: 'preparing' | 'uploading';
+  percent: number;
+  completedFiles: number;
+  totalFiles: number;
+  currentFileName: string;
+}
+
+export interface EvaluationWriteOptions {
+  signal?: AbortSignal;
+  onUploadProgress?: (progress: EvaluationUploadProgress) => void;
 }
 
 interface EvaluationAuditOptions {
@@ -26,6 +42,10 @@ function validateEvaluationImages(images: ImageDraft[]) {
 
 function friendlyImageUploadError(error: unknown) {
   return typeof error === 'object' && error && 'message' in error ? String((error as any).message) : String(error);
+}
+
+function isAbortError(error: unknown) {
+  return error instanceof DOMException && error.name === 'AbortError';
 }
 
 function existingImageFromDraft(image: ImageDraft): WoundImage | null {
@@ -83,6 +103,11 @@ async function mapEvaluationRow(row: any): Promise<Evaluation> {
 function imagesForPersistence(images: WoundImage[]): WoundImage[] {
   return images.map(image => ({ ...image, downloadURL: '' }));
 }
+
+function newlyUploadedPaths(images: ImageDraft[], uploadedImages: WoundImage[]) {
+  const newImageIds = new Set(images.filter(image => image.file).map(image => image.id));
+  return uploadedImages.filter(image => newImageIds.has(image.id)).map(image => image.storagePath);
+}
 export function subscribeEvaluations(
   uid: string,
   patientId: string,
@@ -138,8 +163,17 @@ export async function listEvaluations(uid: string, patientId: string): Promise<E
   return Promise.all((data || []).map(mapEvaluationRow));
 }
 
-async function uploadEvaluationImages(uid: string, patientId: string, evaluationId: string, images: ImageDraft[]) {
+async function uploadEvaluationImages(
+  uid: string,
+  patientId: string,
+  evaluationId: string,
+  images: ImageDraft[],
+  options: EvaluationWriteOptions = {}
+) {
   const uploaded: WoundImage[] = [];
+  const uploadedPaths: string[] = [];
+  const pendingImages = images.filter(image => image.file);
+  let completedFiles = 0;
 
   for (const image of images) {
     const existingImage = existingImageFromDraft(image);
@@ -152,18 +186,33 @@ async function uploadEvaluationImages(uid: string, patientId: string, evaluation
     const error = validateImageFile(image.file);
     if (error) throw new Error(error);
 
-    const ext = image.file.name.split('.').pop() || 'png';
-    const storagePath = `${uid}/${patientId}/${evaluationId}/${generateUUID()}.${ext}`;
-
     try {
-      const { error: uploadError } = await supabase.storage
-        .from('wound-images')
-        .upload(storagePath, image.file, {
-          contentType: image.file.type,
-          upsert: false
-        });
+      options.onUploadProgress?.({
+        phase: 'preparing',
+        percent: pendingImages.length ? Math.round((completedFiles / pendingImages.length) * 100) : 100,
+        completedFiles,
+        totalFiles: pendingImages.length,
+        currentFileName: image.fileName
+      });
+      const preparedFile = await prepareClinicalImage(image.file, { signal: options.signal });
+      const storagePath = `${uid}/${patientId}/${evaluationId}/${generateUUID()}.${getFileExtension(preparedFile)}`;
+      uploadedPaths.push(storagePath);
 
-      if (uploadError) throw uploadError;
+      await uploadClinicalImage(storagePath, preparedFile, {
+        signal: options.signal,
+        onProgress: (loadedBytes, totalBytes) => {
+          const currentFraction = totalBytes > 0 ? Math.min(1, loadedBytes / totalBytes) : 0;
+          options.onUploadProgress?.({
+            phase: 'uploading',
+            percent: pendingImages.length
+              ? Math.round(((completedFiles + currentFraction) / pendingImages.length) * 100)
+              : 100,
+            completedFiles,
+            totalFiles: pendingImages.length,
+            currentFileName: image.fileName
+          });
+        }
+      });
 
       const { data: signedData, error: signedUrlError } = await supabase.storage
         .from('wound-images')
@@ -177,13 +226,31 @@ async function uploadEvaluationImages(uid: string, patientId: string, evaluation
         id: image.id,
         storagePath,
         downloadURL: signedData.signedUrl,
-        fileName: image.file.name,
-        contentType: image.file.type,
-        size: image.file.size,
+        fileName: preparedFile.name,
+        contentType: preparedFile.type,
+        size: preparedFile.size,
         rois: image.rois,
         uploadedAt: new Date().toISOString()
       });
-    } catch (uploadError: any) {
+      completedFiles += 1;
+      options.onUploadProgress?.({
+        phase: 'uploading',
+        percent: Math.round((completedFiles / pendingImages.length) * 100),
+        completedFiles,
+        totalFiles: pendingImages.length,
+        currentFileName: image.fileName
+      });
+    } catch (uploadError: unknown) {
+      if (isAbortError(uploadError)) {
+        if (uploadedPaths.length) {
+          await supabase.storage.from('wound-images').remove(uploadedPaths);
+        }
+        throw uploadError;
+      }
+      const failedPath = uploadedPaths.pop();
+      if (failedPath) {
+        await supabase.storage.from('wound-images').remove([failedPath]);
+      }
       if (existingImage) uploaded.push(existingImage);
       return { uploadedImages: uploaded, imageUploadError: friendlyImageUploadError(uploadError) };
     }
@@ -192,12 +259,17 @@ async function uploadEvaluationImages(uid: string, patientId: string, evaluation
   return { uploadedImages: uploaded };
 }
 
-export async function createEvaluation(uid: string, values: EvaluationFormValues, images: ImageDraft[]): Promise<EvaluationWriteResult> {
+export async function createEvaluation(
+  uid: string,
+  values: EvaluationFormValues,
+  images: ImageDraft[],
+  options: EvaluationWriteOptions = {}
+): Promise<EvaluationWriteResult> {
   const requestedImageCount = images.filter(image => image.file || image.existingDownloadURL).length;
   const evaluationId = generateUUID();
 
   validateEvaluationImages(images);
-  const { uploadedImages, imageUploadError } = await uploadEvaluationImages(uid, values.patientId, evaluationId, images);
+  const { uploadedImages, imageUploadError } = await uploadEvaluationImages(uid, values.patientId, evaluationId, images, options);
 
   const { error } = await supabase
     .from('evaluations')
@@ -223,7 +295,11 @@ export async function createEvaluation(uid: string, values: EvaluationFormValues
       signature: values.signature || ''
     });
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    const paths = newlyUploadedPaths(images, uploadedImages);
+    if (paths.length) await supabase.storage.from('wound-images').remove(paths);
+    throw new Error(error.message);
+  }
 
   return {
     id: evaluationId,
@@ -238,12 +314,13 @@ export async function updateEvaluation(
   values: EvaluationFormValues,
   evaluationId: string,
   images: ImageDraft[],
-  auditOptions: EvaluationAuditOptions = {}
+  auditOptions: EvaluationAuditOptions = {},
+  options: EvaluationWriteOptions = {}
 ): Promise<EvaluationWriteResult> {
   const requestedImageCount = images.filter(image => image.file || image.existingDownloadURL).length;
 
   validateEvaluationImages(images);
-  const { uploadedImages, imageUploadError } = await uploadEvaluationImages(uid, values.patientId, evaluationId, images);
+  const { uploadedImages, imageUploadError } = await uploadEvaluationImages(uid, values.patientId, evaluationId, images, options);
 
   const { error } = await supabase
     .from('evaluations')
@@ -269,7 +346,16 @@ export async function updateEvaluation(
     .eq('id', evaluationId)
     .eq('user_id', uid);
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    const paths = newlyUploadedPaths(images, uploadedImages);
+    if (paths.length) await supabase.storage.from('wound-images').remove(paths);
+    throw new Error(error.message);
+  }
+
+  const replacedPaths = images
+    .filter(image => image.file && image.existingStoragePath)
+    .map(image => image.existingStoragePath as string);
+  if (replacedPaths.length) await supabase.storage.from('wound-images').remove(replacedPaths);
 
   return {
     id: evaluationId,

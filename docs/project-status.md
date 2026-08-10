@@ -18,6 +18,7 @@ Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
 - cadastro, edição, pesquisa, arquivamento e histórico de pacientes;
 - avaliação clínica estruturada com TIMERS;
 - imagens clínicas privadas e ROI manual;
+- preparo local de imagens clínicas com redução, remoção de metadados, progresso e cancelamento do envio;
 - dashboard, agenda, relatórios e comparação;
 - Realtime para pacientes, avaliações e compromissos;
 - migração inicial com tabelas, índices, RLS, Storage e publicação Realtime;

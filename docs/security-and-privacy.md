@@ -65,7 +65,7 @@ Ao criar uma tabela clínica:
 
 `profile-photos` é público porque a URL faz parte do perfil visual. Não use esse bucket para fotografia clínica ou outro dado sensível.
 
-Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB no cliente e no bucket.
+Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB por arquivo no cliente e no bucket. Antes do envio, o navegador reencoda somente os pixels com nome aleatório, removendo EXIF, GPS, miniaturas e o nome original. A preparação e o envio são sequenciais, canceláveis e não registram conteýo clínico em logs. Consulte o [ADR-0003](decisions/0003-clinical-image-preparation.md).
 
 ## Estado local e logs
 

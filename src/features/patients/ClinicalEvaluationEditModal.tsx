@@ -1,5 +1,5 @@
 import { Upload } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { RoiImageOverlay } from '../../components/roi/RoiImageOverlay';
@@ -11,6 +11,7 @@ import { Textarea } from '../../components/ui/textarea';
 import { FORM_OPTIONS } from '../../lib/constants';
 import type { Evaluation, ImageDraft, WoundImage } from '../../lib/types';
 import type { EvaluationFormValues } from '../evaluations/evaluationSchema';
+import type { EvaluationUploadProgress, EvaluationWriteOptions } from '../evaluations/evaluationService';
 
 interface ClinicalEvaluationEditModalProps {
   evaluation: Evaluation | null;
@@ -18,7 +19,7 @@ interface ClinicalEvaluationEditModalProps {
   error?: string;
   saving?: boolean;
   onClose: () => void;
-  onSave: (values: EvaluationFormValues, images: ImageDraft[]) => Promise<void>;
+  onSave: (values: EvaluationFormValues, images: ImageDraft[], options?: EvaluationWriteOptions) => Promise<void>;
 }
 
 interface EditDraft {
@@ -133,6 +134,8 @@ export function ClinicalEvaluationEditModal({
   const [errors, setErrors] = useState<Partial<Record<keyof EditDraft, string>>>({});
   const [replacementImage, setReplacementImage] = useState<File | null>(null);
   const [replacementPreviewURL, setReplacementPreviewURL] = useState('');
+  const [uploadProgress, setUploadProgress] = useState<EvaluationUploadProgress | null>(null);
+  const uploadControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     if (!evaluation || !open) return;
@@ -140,7 +143,10 @@ export function ClinicalEvaluationEditModal({
     setErrors({});
     setReplacementImage(null);
     setReplacementPreviewURL('');
+    setUploadProgress(null);
   }, [evaluation, open]);
+
+  useEffect(() => () => uploadControllerRef.current?.abort(), []);
 
   useEffect(() => {
     if (!replacementImage) {
@@ -196,7 +202,17 @@ export function ClinicalEvaluationEditModal({
       notes: draft.notes.trim()
     };
 
-    await onSave(values, imageDraftsForSave(evaluation, replacementImage, replacementPreviewURL));
+    const uploadController = new AbortController();
+    uploadControllerRef.current = uploadController;
+    try {
+      await onSave(values, imageDraftsForSave(evaluation, replacementImage, replacementPreviewURL), {
+        signal: uploadController.signal,
+        onUploadProgress: setUploadProgress
+      });
+    } finally {
+      uploadControllerRef.current = null;
+      setUploadProgress(null);
+    }
   };
 
   return (
@@ -221,7 +237,7 @@ export function ClinicalEvaluationEditModal({
               Substituir imagem
               <input
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 className="hidden"
                 onChange={event => setReplacementImage(event.target.files?.[0] || null)}
               />
@@ -377,9 +393,32 @@ export function ClinicalEvaluationEditModal({
           </div>
         ) : null}
 
+        {saving && uploadProgress ? (
+          <div className="rounded-xl border border-heal-line p-3 dark:border-zinc-800" aria-live="polite">
+            <div className="flex justify-between gap-3 text-sm font-bold text-heal-ink dark:text-white">
+              <span>{uploadProgress.phase === 'preparing' ? 'Preparando imagem segura' : 'Enviando imagem'}</span>
+              <span>{uploadProgress.percent}%</span>
+            </div>
+            <div
+              aria-label="Progresso da substituição da imagem"
+              aria-valuemax={100}
+              aria-valuemin={0}
+              aria-valuenow={uploadProgress.percent}
+              className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800"
+              role="progressbar"
+            >
+              <div className="h-full rounded-full bg-heal-blue" style={{ width: `${uploadProgress.percent}%` }} />
+            </div>
+          </div>
+        ) : null}
+
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={saving}>
-            Cancelar
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => (saving ? uploadControllerRef.current?.abort() : onClose())}
+          >
+            {saving ? 'Cancelar envio' : 'Cancelar'}
           </Button>
           <Button type="submit" isLoading={saving}>
             Salvar alterações

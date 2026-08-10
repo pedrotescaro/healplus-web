@@ -131,13 +131,16 @@ Durante troca rápida de conta, o provider serializa a limpeza de canais e rascu
 
 ## Fluxo de imagem clínica
 
-1. O formulário valida MIME e limite de 10 MB.
-2. O arquivo é gravado em `wound-images/<user>/<patient>/<evaluation>/<uuid>.<ext>`.
-3. A avaliação persiste caminho e metadados, com `downloadURL` vazio.
-4. Ao ler a avaliação, o serviço solicita uma URL assinada com duração de uma hora.
-5. A URL temporária é usada pela interface, mas não vira fonte persistente.
+1. O formulário aceita JPEG, PNG ou WebP e valida o limite configurado, 10 MB por padrão.
+2. O cliente processa uma imagem por vez, reduz o maior lado para no máximo 2560 px e reencoda os pixels em WebP ou, como fallback, JPEG. O novo arquivo não carrega nome original, EXIF ou GPS.
+3. O serviço grava o arquivo em `wound-images/<user>/<patient>/<evaluation>/<uuid>.<ext>`, reportando progresso por bytes e respeitando cancelamento.
+4. Se o profissional cancelar, a avaliação não é persistida e o serviço remove os objetos enviados pela tentativa.
+5. A avaliação persiste caminho e metadados técnicos mínimos, com `downloadURL` vazio.
+6. Ao ler a avaliação, o serviço solicita uma URL assinada com duração de uma hora.
+7. A URL temporária é usada pela interface, mas não vira fonte persistente.
 
 A política de Storage confere o primeiro segmento da pasta contra `auth.uid()`.
+As decisões de limite, formato e qualidade estão registradas no [ADR-0003](decisions/0003-clinical-image-preparation.md).
 
 ## Atualização em tempo real
 

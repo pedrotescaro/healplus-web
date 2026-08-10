@@ -6,6 +6,7 @@ Architecture Decision Records registram decisões duradouras que afetam estrutur
 
 - [ADR-0001 — HEAL+ como aplicação independente](0001-independent-application.md)
 - [ADR-0002 — Imagens clínicas privadas com URLs temporárias](0002-private-clinical-images.md)
+- [ADR-0003 — Preparo e envio de imagens clínicas no navegador](0003-clinical-image-preparation.md)
 
 ## Estados
 
