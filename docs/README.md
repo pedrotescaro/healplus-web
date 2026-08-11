@@ -11,6 +11,7 @@ Este diretório é a fonte canônica para arquitetura, operação e manutenção
 - [Testes](testing.md): estratégia, matriz de validação, CI e checklist manual.
 - [Segurança e privacidade](security-and-privacy.md): dados sensíveis, fronteiras de confiança e controles.
 - [Implantação](deployment.md): ambientes, build, configuração do host e verificação.
+- [Backup e recuperação](backup-and-recovery.md): RPO/RTO, retenção, restauração e evidências periódicas.
 - [Estado do projeto](project-status.md): recursos disponíveis, limitações e débitos conhecidos.
 - [Decisões arquiteturais](decisions/README.md): decisões duradouras e seu contexto.
 

@@ -13,6 +13,7 @@ A estratégia combina validação estática, testes unitários, testes de compon
 | `npm test` | Testes unitários, de componentes e dos utilitários de engenharia. |
 | `npm run test:coverage` | Mesma suíte com relatório de cobertura. |
 | `npm run test:e2e` | Fluxos Playwright em `src/tests/e2e`. |
+| `npm run test:backup-restore` | Restauração local de PostgreSQL e Storage com dados sintéticos. |
 | `npm run build` | TypeScript e bundle de produção. |
 
 Antes de um Pull Request, execute ao menos:
@@ -60,6 +61,7 @@ Os cenários críticos incluem login, stepper acessível, sessão ausente em dee
 | Sessão/autenticação | sessão ausente, expirada, troca rápida e acesso cruzado; |
 | Imagem/ROI | validação de arquivo, caminho privado, URL temporária e desenho manual; |
 | Migração/RLS | projeto de desenvolvimento com dois usuários e tentativa cruzada; |
+| Backup, Storage ou recuperação | ensaio local sintético e checklist trimestral de [backup e recuperação](backup-and-recovery.md); |
 | Ambiente, deploy ou release | `docs:check`, `doctor` no ambiente alvo, smoke test, RLS sintético e checklist de [environments.md](environments.md); |
 | Dicionário ou contrato persistido | `npm run docs:data:check` e teste dos utilitários; |
 | Mudança visual | desktop, móvel, tema claro/escuro e movimento reduzido; |
@@ -92,6 +94,11 @@ Request ou release:
 Siga a estratégia em [environments.md](environments.md). Nunca inclua dados reais,
 tokens, URLs assinadas ou prints com informação clínica.
 
+Para recuperação, registre também lote, hashes, contagens, RPO/RTO observado e
+aprovações conforme [backup-and-recovery.md](backup-and-recovery.md). O artifact
+semanal da CI contém apenas dados sintéticos; a evidência do ensaio trimestral
+com backup real permanece privada.
+
 ## Checklist manual de interface
 
 - landing e autenticação em viewport móvel e desktop;
@@ -112,6 +119,11 @@ tokens, URLs assinadas ou prints com informação clínica.
 executa lint, testes e build em pushes e Pull Requests configurados. A CI é
 necessária, mas não substitui a validação manual de interface, RLS e operação do
 ambiente.
+
+`.github/workflows/backup-restore-drill.yml` executa semanalmente e em mudanças
+do procedimento uma restauração destrutiva restrita à stack local dedicada. O
+artifact sanitizado é retido por 90 dias. Esse ensaio não substitui a restauração
+trimestral do último lote real em projeto isolado.
 
 ## Dados de teste
 

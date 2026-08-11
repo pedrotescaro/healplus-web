@@ -29,6 +29,7 @@ ambientes.
 - variáveis públicas do ambiente;
 - URLs de autenticação autorizadas;
 - processo de rollback e responsável operacional.
+- lote de backup válido e responsável pela recuperação.
 
 ## Build
 
@@ -71,7 +72,8 @@ Exemplo de callback: `https://app.exemplo.com/auth/callback`.
 5. execute teste cruzado com dois usuários sintéticos;
 6. habilite os provedores de autenticação necessários;
 7. configure Site URL e redirects exatos daquele ambiente;
-8. defina backup, retenção e recuperação antes de dados reais.
+8. aplique a política de [backup e recuperação](backup-and-recovery.md) antes de dados reais;
+9. confirme um lote completo recente e a última restauração periódica aprovada.
 
 Consulte [../supabase/README.md](../supabase/README.md).
 
@@ -87,6 +89,8 @@ Consulte [../supabase/README.md](../supabase/README.md).
 - [ ] URL de imagem expira e é renovada por nova leitura;
 - [ ] agenda, relatório e comparação carregam;
 - [ ] acesso cruzado entre usuários é negado;
+- [ ] lote de banco e Storage tem menos de 24 horas e hashes verificados;
+- [ ] último ensaio trimestral de restauração está aprovado;
 - [ ] atualização de página em rota profunda funciona;
 - [ ] console não contém token, payload clínico ou erro de configuração;
 - [ ] tema e layout funcionam em móvel e desktop.
@@ -96,6 +100,10 @@ Consulte [../supabase/README.md](../supabase/README.md).
 Para falha apenas no frontend, republique o último artefato aprovado. Migrações de banco devem preferir correção aditiva; não reverta schema destrutivamente sem avaliar dados criados após a implantação.
 
 Se uma mudança precisar de compatibilidade entre duas versões do frontend, adicione schema novo de forma compatível, publique a aplicação e remova o campo antigo somente em tarefa posterior.
+
+Falhas de dados seguem [backup-and-recovery.md](backup-and-recovery.md). Não
+restaure um dump diretamente sobre produção sem autorização, cópia anterior e
+teste primeiro em projeto isolado.
 
 ## Observabilidade
 

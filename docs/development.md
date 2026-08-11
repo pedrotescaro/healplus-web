@@ -5,6 +5,7 @@
 - Node.js 24 LTS (a mesma versão principal usada pela CI; mínimo 22.22);
 - npm compatível com o Node;
 - Git;
+- Docker e Supabase CLI `2.113.0` para o ensaio de backup e restauração;
 - projeto Supabase para fluxos autenticados;
 - navegador atual.
 
@@ -72,6 +73,24 @@ Sem Supabase configurado, landing page e rotas públicas continuam disponíveis.
 6. Confira tabelas, RLS, buckets e políticas conforme [../supabase/README.md](../supabase/README.md).
 
 Não reutilize um projeto com dados de produção para desenvolvimento.
+
+## Ensaio local de backup e restauração
+
+Com Docker em execução e a Supabase CLI `2.113.0` disponível no `PATH`, execute:
+
+```console
+npm run test:backup-restore
+```
+
+O comando é destrutivo apenas para a stack local dedicada
+`healplus-backup-restore-drill`; uma guarda rejeita outro `project_id` e todos os
+acessos ao banco usam o alvo local. O ensaio cria dados sintéticos, exporta dados
+clínicos e Storage, apaga a cópia ativa, restaura os dois escopos e confere hashes. A
+evidência sanitizada fica em `test-results/backup-restore/evidence.json` e não é
+versionada.
+
+Não altere a guarda para apontar a um projeto remoto. O procedimento operacional
+e os testes trimestrais estão em [backup-and-recovery.md](backup-and-recovery.md).
 
 ## Executar
 

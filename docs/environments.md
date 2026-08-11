@@ -54,7 +54,8 @@ Os ambientes não compartilham projeto Supabase, credenciais, buckets ou dados.
 Promova uma alteração pelo commit ou tag aprovado, nunca por cópia manual de
 dados, `.env` ou arquivos compilados de outro ambiente.
 
-1. Abra uma branch `codex/<escopo>` ou outra branch curta a partir de `main`.
+1. Abra uma branch curta a partir de `main`, como `feat/<escopo>`, `fix/<escopo>`
+   ou `ops/<escopo>`.
 2. Implemente a mudança com documentação, testes e rollback proporcional ao risco.
 3. Abra Pull Request para `main`, vincule a Issue e descreva:
    - ambientes afetados;
@@ -68,7 +69,7 @@ dados, `.env` ou arquivos compilados de outro ambiente.
    - aplique migrações pendentes no Supabase de homologação;
    - execute smoke test, teste RLS com dois usuários sintéticos e checklist visual.
 6. Promova para produção somente depois do aceite de homologação:
-   - confirme backup, redirects e variáveis de produção;
+   - confirme o lote completo, o ensaio de restauração, redirects e variáveis de produção;
    - gere build com variáveis de produção;
    - aplique migrações compatíveis;
    - publique e execute a verificação pós-implantação.
@@ -87,7 +88,13 @@ Antes de usar um ambiente, registre internamente:
 - origem dos dados sintéticos;
 - status das migrações;
 - último teste cruzado de RLS;
-- responsável por backup e incidentes, quando aplicável.
+- responsável por backup e incidentes, último lote válido e último ensaio de
+  restauração, quando aplicável.
+
+Produção segue os RPO/RTO, a retenção e as responsabilidades definidos em
+[backup-and-recovery.md](backup-and-recovery.md). O projeto isolado usado no
+ensaio trimestral é temporário e não se torna um ambiente inferior nem recebe
+integrações externas.
 
 ## Mudanças que exigem revisão desta estratégia
 

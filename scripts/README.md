@@ -28,6 +28,18 @@ responsáveis e prazos definidos em
 falha informa arquivo, linha e destino inválido. Links externos não são acessados,
 mantendo a execução determinística e adequada à CI.
 
+## Ensaiar backup e restauração
+
+```console
+npm run test:backup-restore
+```
+
+O script exige Docker e Supabase CLI `2.113.0`. Ele aceita a operação destrutiva
+somente para a stack local `healplus-backup-restore-drill`, usa fixtures
+sintéticas, restaura PostgreSQL e objetos do Storage e grava evidência sanitizada
+em `test-results/backup-restore/evidence.json`. Consulte o
+[runbook operacional](../docs/backup-and-recovery.md).
+
 ## Dependências
 
 Use Python 3 com:

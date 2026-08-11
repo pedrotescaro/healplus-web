@@ -75,6 +75,19 @@ Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB por arquivo no client
 - Mensagens exibidas ao usuário devem ser acionáveis sem repetir detalhes retornados pelo provedor.
 - Telemetria futura precisa de decisão específica, minimização de dados e mecanismo de consentimento quando aplicável.
 
+## Backup e recuperação
+
+Backups são dados sensíveis e recebem o mesmo controle de acesso, criptografia e
+retenção da origem. O backup gerenciado do PostgreSQL preserva metadados do
+Storage, mas não os bytes dos objetos; banco e buckets devem ser copiados e
+restaurados como um único lote verificável. Credenciais administrativas de banco
+ou S3 permanecem no cofre operacional e nunca entram no frontend, Git ou
+evidências públicas.
+
+RPO/RTO, retenção, dupla revisão, restauração isolada e ensaios periódicos estão
+definidos em [backup-and-recovery.md](backup-and-recovery.md). A automação do
+repositório usa somente dados sintéticos e uma stack local dedicada.
+
 ## Integridade
 
 - IDs são UUIDs gerados antes da persistência.
@@ -102,7 +115,7 @@ não devem ser copiados para ambientes inferiores.
 - [ ] Redirect URLs restritas;
 - [ ] produção usa Supabase, chaves, OAuth app e domínio separados de desenvolvimento e homologação;
 - [ ] HTTPS obrigatório;
-- [ ] política de backup, retenção e recuperação definida;
+- [ ] política de [backup e recuperação](backup-and-recovery.md) aplicada, com lote recente e ensaio aprovado;
 - [ ] processo de incidentes e responsável estabelecidos;
 - [ ] dados sintéticos removidos do ambiente;
 - [ ] logs e ferramentas externas revisados quanto a dados pessoais.

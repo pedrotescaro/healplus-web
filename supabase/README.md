@@ -94,6 +94,24 @@ where id in ('wound-images', 'profile-photos');
 - confirme a correspondência com `npm run docs:data:check`;
 - teste primeiro em desenvolvimento ou homologação.
 
+## Backup e restauração
+
+O PostgreSQL e os bytes dos buckets formam um único lote de recuperação. O dump
+do banco não contém os arquivos do Storage. Frequência, retenção, RPO/RTO,
+procedimento operacional e evidências estão em
+[../docs/backup-and-recovery.md](../docs/backup-and-recovery.md).
+
+Para validar o procedimento somente na stack local dedicada:
+
+```console
+npm run test:backup-restore
+```
+
+O script exige Docker e Supabase CLI `2.113.0`, recria
+`healplus-backup-restore-drill` e usa apenas fixtures sintéticas. Não adapte o
+comando para produção. Uma restauração real deve começar em projeto novo,
+isolado e explicitamente autorizado.
+
 ## Segurança
 
 A chave `service_role` nunca pertence ao frontend. Fotografias clínicas usam caminho iniciado pelo `uid` e URLs assinadas temporárias. Leia [../docs/security-and-privacy.md](../docs/security-and-privacy.md).

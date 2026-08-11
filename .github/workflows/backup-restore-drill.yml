@@ -1,0 +1,49 @@
+name: Backup and restore drill
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/backup-restore-drill.yml"
+      - "package.json"
+      - "scripts/backup-restore-drill.mjs"
+      - "scripts/tests/backup-restore-drill.test.mjs"
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/tests/backup-restore/**"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-restore-drill-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthetic-restore:
+    name: Synthetic PostgreSQL and Storage restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v2
+        with:
+          version: 2.113.0
+          github-token: ${{ github.token }}
+      - name: Restore PostgreSQL data and Storage objects
+        run: npm run test:backup-restore
+      - name: Preserve sanitized recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-restore-evidence-${{ github.run_id }}
+          path: test-results/backup-restore/evidence.json
+          if-no-files-found: error
+          retention-days: 90

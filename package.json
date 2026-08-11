@@ -19,6 +19,7 @@
     "test": "npm run test:unit && npm run test:tooling",
     "test:unit": "vitest run src/tests/unit src/tests/components",
     "test:tooling": "node --test scripts/tests/*.test.mjs",
+    "test:backup-restore": "node scripts/backup-restore-drill.mjs --confirm-local-reset",
     "test:coverage": "vitest run --coverage src/tests/unit src/tests/components",
     "test:e2e": "playwright test"
   },
