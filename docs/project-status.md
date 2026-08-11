@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
+Atualizado em 10 de agosto de 2026 para a versão `2.0.0` do pacote.
 
 ## Base técnica
 
@@ -26,6 +26,8 @@ Atualizado em 4 de agosto de 2026 para a versão `2.0.0` do pacote.
 - testes unitários, de componentes e smoke E2E;
 - CI com lint, testes e build;
 - estratégia de ambientes desenvolvimento, homologação e produção documentada;
+- política de backup de PostgreSQL e Storage com RPO/RTO, retenção e runbook de restauração;
+- ensaio automatizado semanal de backup e restauração local com dados sintéticos e hashes;
 - documentação formal de engenharia de software.
 
 ## Verificado neste repositório
@@ -45,7 +47,9 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 - habilitar provedores de autenticação e redirects;
 - executar teste RLS entre dois usuários no Supabase real;
 - escolher e configurar hospedagem estática;
-- definir backup, retenção, recuperação e resposta a incidentes;
+- configurar o repositório externo de backups e seus alertas em produção;
+- executar e aprovar trimestralmente a restauração do último lote real em projeto isolado;
+- definir o processo completo de resposta a incidentes;
 - validar a interface com profissionais usando dados sintéticos.
 
 ## Limitações atuais
@@ -60,6 +64,7 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 - relatórios preparados para visualização/impressão, sem geração de PDF no servidor;
 - E2E usa respostas Supabase sintéticas e não substitui teste de integração real;
 - sem configuração de provedor de hospedagem ou monitoramento versionada;
+- política e ensaio sintético de recuperação versionados, mas rotina externa de produção ainda não provisionada;
 - fotos de perfil são públicas por decisão atual;
 - o bundle principal recebe aviso de tamanho superior a 500 kB após minificação.
 
@@ -67,8 +72,6 @@ Resultados de execução são evidência temporal, não garantia permanente. A C
 
 - `profileService.ts` é importado de forma estática e dinâmica, impedindo separação desse chunk;
 - existem lockfiles de pnpm históricos, enquanto npm e `package-lock.json` são canônicos;
-- falta um ambiente Supabase local versionado para testes de políticas;
-- falta automação de verificação de links Markdown;
 - falta automação de versionamento, changelog e release.
 
 ## Próximos passos candidatos

@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "operationalDocuments": [
     {
+      "path": "docs/backup-and-recovery.md",
+      "owner": "@grupohealplus",
+      "lastReviewed": "2026-08-10",
+      "reviewEveryDays": 90,
+      "purpose": "PostgreSQL and Storage backup scope, recovery targets, restore procedure, and periodic evidence."
+    },
+    {
       "path": ".github/GOVERNANCE.md",
       "owner": "@grupohealplus",
       "lastReviewed": "2026-08-04",
@@ -32,42 +39,42 @@
     {
       "path": "docs/deployment.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 90,
       "purpose": "Environment, release, rollback, and deployment verification procedures."
     },
     {
       "path": "docs/development.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 180,
       "purpose": "Supported local development environment and troubleshooting."
     },
     {
       "path": "docs/environments.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 90,
       "purpose": "Development, staging, and production ownership, data, credential, redirect, and promotion strategy."
     },
     {
       "path": "docs/project-status.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 30,
       "purpose": "Implemented capabilities, limitations, and external operational actions."
     },
     {
       "path": "docs/security-and-privacy.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 90,
       "purpose": "Security boundaries, sensitive data controls, and privacy requirements."
     },
     {
       "path": "docs/testing.md",
       "owner": "@grupohealplus",
-      "lastReviewed": "2026-08-07",
+      "lastReviewed": "2026-08-10",
       "reviewEveryDays": 180,
       "purpose": "Automated and manual verification strategy."
     }
