@@ -32,7 +32,11 @@ export async function uploadClinicalImage(
 
   return new Promise<void>((resolve, reject) => {
     const request = new XMLHttpRequest();
+    const body = new FormData();
     const abort = () => request.abort();
+
+    body.append('cacheControl', '3600');
+    body.append('', file);
     signal?.addEventListener('abort', abort, { once: true });
 
     const finish = () => signal?.removeEventListener('abort', abort);
@@ -60,9 +64,7 @@ export async function uploadClinicalImage(
     request.open('POST', `${supabaseUrl}/storage/v1/object/wound-images/${encodedStoragePath(storagePath)}`);
     request.setRequestHeader('Authorization', `Bearer ${data.session.access_token}`);
     request.setRequestHeader('apikey', supabaseAnonKey);
-    request.setRequestHeader('Content-Type', file.type);
-    request.setRequestHeader('cache-control', 'max-age=3600');
     request.setRequestHeader('x-upsert', 'false');
-    request.send(file);
+    request.send(body);
   });
 }

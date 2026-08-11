@@ -63,7 +63,19 @@ Ao criar uma tabela clínica:
 
 `wound-images` é privado. O caminho começa com o `uid` e a política confere esse segmento. A aplicação grava no JSON da avaliação somente caminho e metadados; a URL assinada dura uma hora e é criada durante a leitura.
 
+A migração de reparo
+[`20260811005338_repair_storage_buckets_and_policies.sql`](../supabase/migrations/20260811005338_repair_storage_buckets_and_policies.sql)
+remove políticas anônimas legadas, reafirma o bucket como privado e limita
+leitura, criação, atualização e exclusão ao usuário autenticado cujo `uid`
+ocupa o primeiro segmento do caminho.
+
 `profile-photos` é público porque a URL faz parte do perfil visual. Não use esse bucket para fotografia clínica ou outro dado sensível.
+
+As escritas em `profile-photos` continuam limitadas à pasta do titular. A
+migração
+[`20260811005855_allow_profile_photo_owner_select.sql`](../supabase/migrations/20260811005855_allow_profile_photo_owner_select.sql)
+inclui a leitura autenticada exigida pelo `upsert`, sem permitir alteração de
+arquivos de outra conta.
 
 Tipos aceitos: JPEG, PNG e WebP. O limite padrão é 10 MB por arquivo no cliente e no bucket. Antes do envio, o navegador reencoda somente os pixels com nome aleatório, removendo EXIF, GPS, miniaturas e o nome original. A preparação e o envio são sequenciais, canceláveis e não registram conteýo clínico em logs. Consulte o [ADR-0003](decisions/0003-clinical-image-preparation.md).
 

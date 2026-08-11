@@ -39,6 +39,13 @@ Arquivos em `src/tests/components` usam Testing Library e JSDOM. Eles verificam 
 
 Prefira consultas por papel, rótulo ou texto visível. `data-testid` deve ser exceção.
 
+### Utilitários de engenharia
+
+Arquivos em `scripts/tests` verificam ambiente, documentação e invariantes das
+migrações. O reparo de Storage possui teste estático próprio para confirmar que
+`wound-images` continua privado, políticas anônimas são removidas e todas as
+operações clínicas exigem a pasta do usuário autenticado.
+
 ### E2E
 
 `src/tests/e2e/smoke.spec.ts` usa Playwright e intercepta o Supabase para cenários sintéticos. Instale os navegadores quando necessário:

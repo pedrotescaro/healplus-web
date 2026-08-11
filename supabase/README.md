@@ -82,6 +82,17 @@ from storage.buckets
 where id in ('wound-images', 'profile-photos');
 ```
 
+Se o upload de uma imagem clínica retornar HTTP 400, confirme também que o
+bucket aceita `image/webp` e que a migração
+`20260811005338_repair_storage_buckets_and_policies.sql` foi aplicada. Ela
+remove políticas anônimas legadas, restaura o isolamento por `auth.uid()` e
+garante o limite de 10 MB para JPEG, PNG e WebP. O cliente envia o arquivo como
+`multipart/form-data`, conforme o contrato atual do Supabase Storage.
+
+A migração `20260811005855_allow_profile_photo_owner_select.sql` complementa
+as políticas de `profile-photos` com o `SELECT` do próprio titular, necessário
+para o `upsert` da foto de perfil.
+
 ## Nova migração
 
 - use timestamp crescente no nome;

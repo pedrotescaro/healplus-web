@@ -9,6 +9,14 @@
       {
         "path": "supabase/migrations/202608040002_repair_clinical_rls_policies.sql",
         "sha256": "81b7d956db6d619c08deb19af5b33d1524f2934a1eb7fddb9f06baeb97de90ab"
+      },
+      {
+        "path": "supabase/migrations/20260811005338_repair_storage_buckets_and_policies.sql",
+        "sha256": "2d19be6ac7212ce830c36ab00908fcb04ec5c028d5b876772ccffb0b4324ecd3"
+      },
+      {
+        "path": "supabase/migrations/20260811005855_allow_profile_photo_owner_select.sql",
+        "sha256": "c6e57a64119b19d7f6953895003ddd13b47342e5b33980fb68bd065796944df0"
       }
     ],
     "contracts": [

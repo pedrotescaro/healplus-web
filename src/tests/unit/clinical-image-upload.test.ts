@@ -28,6 +28,7 @@ class FakeXMLHttpRequest {
   headers = new Map<string, string>();
   method = '';
   url = '';
+  body: FormData | null = null;
   deferResponse = FakeXMLHttpRequest.deferNext;
 
   constructor() {
@@ -43,8 +44,11 @@ class FakeXMLHttpRequest {
     this.headers.set(name.toLowerCase(), value);
   }
 
-  send(file: File) {
+  send(body: FormData) {
+    this.body = body;
     if (this.deferResponse) return;
+    const file = body.get('');
+    if (!(file instanceof File)) throw new Error('Arquivo ausente no multipart do teste.');
     this.upload.onprogress?.({ loaded: file.size / 2, total: file.size, lengthComputable: true } as ProgressEvent);
     this.onload?.();
   }
@@ -76,6 +80,9 @@ describe('uploadClinicalImage', () => {
     expect(FakeXMLHttpRequest.current.headers.get('authorization')).toBe('Bearer synthetic-session-token');
     expect(FakeXMLHttpRequest.current.headers.get('apikey')).toBe('synthetic-public-key');
     expect(FakeXMLHttpRequest.current.headers.get('x-upsert')).toBe('false');
+    expect(FakeXMLHttpRequest.current.headers.has('content-type')).toBe(false);
+    expect(FakeXMLHttpRequest.current.body?.get('cacheControl')).toBe('3600');
+    expect(FakeXMLHttpRequest.current.body?.get('')).toBe(file);
     expect(onProgress).toHaveBeenCalledWith(file.size / 2, file.size);
     expect(onProgress).toHaveBeenLastCalledWith(file.size, file.size);
   });

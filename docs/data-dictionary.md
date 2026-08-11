@@ -10,6 +10,8 @@ Este documento descreve os dados persistidos pelo HEAL+, sua finalidade, classif
 | --- | --- |
 | `supabase/migrations/202608030001_initial_schema.sql` | `9ef3133860172cadf968e8c6a455d2d5ab3a395278c194b4c5afc61eec793040` |
 | `supabase/migrations/202608040002_repair_clinical_rls_policies.sql` | `81b7d956db6d619c08deb19af5b33d1524f2934a1eb7fddb9f06baeb97de90ab` |
+| `supabase/migrations/20260811005338_repair_storage_buckets_and_policies.sql` | `2d19be6ac7212ce830c36ab00908fcb04ec5c028d5b876772ccffb0b4324ecd3` |
+| `supabase/migrations/20260811005855_allow_profile_photo_owner_select.sql` | `c6e57a64119b19d7f6953895003ddd13b47342e5b33980fb68bd065796944df0` |
 
 Contratos de aplicação conferidos em: `src/lib/types.ts`, `src/features/auth/authService.ts`, `src/features/evaluations/evaluationSchema.ts`, `src/features/evaluations/evaluationService.ts`.
 
